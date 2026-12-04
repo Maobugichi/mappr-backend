@@ -5,6 +5,8 @@ import { revisionTransaction } from '../../db/revisionTransaction.js';
 import { MapprSystemSchema, type MapprSystem } from '../../schema/mapprSystem.js';
 import { readRevisionedMap } from '../canonicalRevision.js';
 import { ARTIFACTS, ARTIFACT_POLICY, artifactTypes, digest, generatorVersion, inputExpression, inputFingerprint, storageKey, type ArtifactType } from './registry.js';
+import { exactReadmeRecord, resolveReadmeProtection } from './readmeEvidence.js';
+import { schemaJsonEqual } from '../schemaJson.js';
 
 export class ArtifactError extends Error {
   constructor(readonly status: number, readonly code: string, readonly details: Record<string, unknown> = {}) { super(code); }
@@ -15,6 +17,11 @@ interface Stored { record: Row; payload_text: string; provenance: Row | null; ge
 export interface ArtifactSource {
   kind: ArtifactType; mapId: string; actorId: string; generationId: string; revision: number;
   system: MapprSystem; key: string; fingerprint: string; slotToken: string | null;
+  // API/schema binding to the tracked head, which can live in an older slot.
+  headToken?: string | null;
+  readmeBinding?: { canonicalText: string; policy: string; generatorVersion: string; protectionToken: string;
+    protection: { required: boolean; firstReviewedRevision: number | null; reviewHeadGenerationId: string | null };
+    head: ReturnType<typeof readmeHeadEvidence> };
 }
 export async function artifactReadTransaction<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
@@ -45,6 +52,11 @@ export async function storedArtifacts(client: Client, mapId: string, kind: Artif
 const keyOf = (kind: ArtifactType, row: Stored) => ARTIFACTS[kind].key === 'version' ? String(row.record.version)
   : ARTIFACTS[kind].key === 'hash' ? row.record.tech_arch_hash : 'single';
 const token = (row?: Stored) => row ? digest(JSON.stringify([row.generation_id, row.payload_text])) : null;
+// These artifacts share revision-bound review publication. Each generator guards
+// its OWN tracked head: independent schema modes have no cross-artifact input.
+const revisionHeadCas = (kind: ArtifactType) => kind === 'api_contract' || kind === 'relational_schema' || kind === 'document_schema' || kind === 'readme';
+// Shared exact identity for artifact-bound proposals and generation CAS.
+export const artifactIdentityToken = token;
 function verifiedPayload(row: Stored) {
   return row.provenance && row.provenance.payload_fingerprint === digest(row.payload_text)
     && row.provenance.source_revision !== null;
@@ -62,14 +74,47 @@ export function freshness(kind: ArtifactType, row: Stored | undefined, fingerpri
   return row.provenance.input_fingerprint === fingerprint
     ? { ...base, status: 'fresh', reason: 'inputs_unchanged' } : { ...base, status: 'stale', reason: 'source_changed' };
 }
+const artifactHead = (kind: ArtifactType, rows: Stored[], fingerprint: string, revision: number) =>
+  rows.find(row => freshness(kind, row, fingerprint, revision).status === 'fresh') ?? rows[0];
+export async function readmeProtection(client: Client, mapId: string, revision: number, rows: Stored[]) {
+  try { return await resolveReadmeProtection(client, mapId, revision, rows); }
+  catch { throw new ArtifactError(503, 'artifact_safety_not_ready'); }
+}
+function allowReadmeGeneration(required: boolean) {
+  if (required) throw new ArtifactError(409, 'readme_review_required', {
+    message: 'Review a README replacement before publishing it.',
+  });
+}
+function readmeHeadEvidence(row?: Stored) {
+  if (!row) return null;
+  // Fixed metadata projection: never serialize a decoded payload as evidence.
+  const g = row.provenance;
+  return { generationId: row.generation_id, recordText: row.payload_text, source: g ? {
+    id: g.id, mapId: g.map_id, artifactType: g.artifact_type, storageKey: g.storage_key, origin: g.origin,
+    sourceRevision: g.source_revision, inputFingerprint: g.input_fingerprint, generatorVersion: g.generator_version,
+    policy: g.dependency_policy, payloadFingerprint: g.payload_fingerprint, parentGenerationId: g.parent_id, publishedAt: g.published_at,
+  } : null };
+}
+async function readmeCanonicalText(client: Client, mapId: string) {
+  const { rows: [row] } = await client.query('/* readme:canonical */ SELECT data::text AS canonical_text FROM public.maps WHERE id=$1', [mapId]);
+  if (typeof row?.canonical_text !== 'string') throw new ArtifactError(503, 'artifact_safety_not_ready');
+  return row.canonical_text as string;
+}
 export async function resolveArtifact(client: Client, mapId: string, kind: ArtifactType,
   context: { system: MapprSystem; revision: number; canonicalText?: string }, legacy = false) {
   const fingerprint = await inputs(client, mapId, kind, context.canonicalText);
   let rows = await storedArtifacts(client, mapId, kind);
+  if (kind === 'readme') {
+    const state = await readmeProtection(client, mapId, context.revision, rows);
+    if (state.protection.required) {
+      const row = !legacy || keyOf(kind, state.selected!) === storageKey(kind, context.system, context.revision) ? state.selected : undefined;
+      return { row: row ? { ...row, record: exactReadmeRecord(row) } : undefined, metadata: freshness(kind, row, fingerprint, context.revision) };
+    }
+  }
   if (legacy) rows = rows.filter(row => keyOf(kind, row) === storageKey(kind, context.system, context.revision));
-  const current = rows.find(row => freshness(kind, row, fingerprint, context.revision).status === 'fresh');
-  const row = current ?? rows[0];
-  return { row, metadata: freshness(kind, row, fingerprint, context.revision) };
+  const row = artifactHead(kind, rows, fingerprint, context.revision);
+  return { row: kind === 'readme' && row ? { ...row, record: exactReadmeRecord(row) } : row,
+    metadata: freshness(kind, row, fingerprint, context.revision) };
 }
 export async function withArtifactSnapshot<T>(mapId: string, work: (client: PoolClient, context: { system: MapprSystem; revision: number; ownerId: string }) => Promise<T>) {
   return artifactReadTransaction(async client => {
@@ -82,8 +127,20 @@ export async function captureArtifactSource(mapId: string, actorId: string, kind
     if (context.ownerId !== actorId.toLowerCase()) throw new ArtifactError(404, 'not_found');
     const key = storageKey(kind, context.system, context.revision);
     const rows = await storedArtifacts(client, mapId, kind);
+    const fingerprint = await inputs(client, mapId, kind);
+    let readmeBinding: ArtifactSource['readmeBinding'];
+    if (kind === 'readme') {
+      const state = await readmeProtection(client, mapId, context.revision, rows);
+      allowReadmeGeneration(state.protection.required);
+      readmeBinding = { canonicalText: await readmeCanonicalText(client, mapId), policy: ARTIFACT_POLICY,
+        generatorVersion: generatorVersion(kind), protectionToken: state.evidenceToken, protection: state.protection,
+        head: readmeHeadEvidence(artifactHead(kind, rows, fingerprint, context.revision)) };
+      if (inputFingerprint(kind, readmeBinding.canonicalText) !== fingerprint) throw new ArtifactError(503, 'artifact_safety_not_ready');
+    }
     return { kind, mapId, actorId, generationId: randomUUID(), revision: context.revision, system: context.system, key,
-      fingerprint: await inputs(client, mapId, kind), slotToken: token(rows.find(row => keyOf(kind, row) === key)) };
+      fingerprint, slotToken: token(rows.find(row => keyOf(kind, row) === key)),
+      ...(revisionHeadCas(kind) ? { headToken: token(artifactHead(kind, rows, fingerprint, context.revision)) } : {}),
+      ...(readmeBinding ? { readmeBinding } : {}) };
   });
 }
 async function lockOwner(client: PoolClient, mapId: string, actorId: string) {
@@ -109,7 +166,7 @@ async function archiveUnverified(client: PoolClient, kind: ArtifactType, row?: S
     await saveGeneration(client, kind, row, randomUUID(), undefined, 'legacy');
   }
 }
-async function lockArtifactRows(client: PoolClient, mapId: string, kind: ArtifactType) {
+export async function lockArtifactRows(client: PoolClient, mapId: string, kind: ArtifactType) {
   // The parent coordinates application publishers; these locks additionally
   // prevent an existing-row SQL writer from changing the value being archived.
   await client.query(`/* artifacts:lock-rows:${kind} */ SELECT id FROM public.${ARTIFACTS[kind].table}
@@ -120,18 +177,87 @@ async function attach(client: PoolClient, kind: ArtifactType, row: Stored, id: s
     SET generation_id=$2 WHERE id=$1`, [row.record.id, id]);
   if (result.rowCount !== 1) throw new ArtifactError(503, 'artifact_safety_not_ready');
 }
+// Scoped transaction participant. Caller owns map/proposal/API row locks and
+// has inserted the matching canonical history revision in this SAME transaction.
+export async function publishApiContractReview(client: PoolClient, source: {
+  mapId: string; recordText: string; parentId: string; fingerprint: string;
+  revision: number; generationId: string; endpointsText: string; system: MapprSystem;
+}) {
+  return publishVersionedReview(client, 'api_contract', { ...source, itemsText: source.endpointsText });
+}
+export async function publishSchemaReview(client: PoolClient, kind: 'relational_schema' | 'document_schema', source: {
+  mapId: string; recordText: string; parentId: string; fingerprint: string;
+  revision: number; generationId: string; itemsText: string; system: MapprSystem;
+}) {
+  return publishVersionedReview(client, kind, source);
+}
+// Same versioned publication participant, restricted to these fixed registry keys.
+// Caller owns map/proposal/artifact locks and has inserted R+1 history already.
+async function publishVersionedReview(client: PoolClient, kind: 'api_contract' | 'relational_schema' | 'document_schema', source: {
+  mapId: string; recordText: string; parentId: string; fingerprint: string;
+  revision: number; generationId: string; itemsText: string; system: MapprSystem;
+}) {
+  const field = kind === 'api_contract' ? 'endpoints' : kind === 'relational_schema' ? 'tables' : 'collections';
+  const inserted = await client.query(`/* artifacts:review-insert:${kind} */ INSERT INTO public.${ARTIFACTS[kind].table}
+    (map_id,version,${field},created_at,updated_at)
+    VALUES ($1,$2,$3::jsonb,(($4::jsonb)->>'created_at')::timestamptz,clock_timestamp())
+    ON CONFLICT (map_id,version) DO NOTHING RETURNING id`,
+  [source.mapId, source.revision, source.itemsText, source.recordText]);
+  if (inserted.rowCount !== 1) throw new ArtifactError(409, 'artifact_publication_conflict');
+  const row = (await storedArtifacts(client, source.mapId, kind)).find(row => row.record.id === inserted.rows[0].id);
+  if (!row) throw new ArtifactError(503, 'artifact_safety_not_ready');
+  await saveGeneration(client, kind, row, source.generationId,
+    { revision: source.revision, fingerprint: source.fingerprint, generatorVersion: generatorVersion(kind), policy: ARTIFACT_POLICY },
+    'review_edit', source.parentId);
+  await attach(client, kind, row, source.generationId);
+  const resolved = await resolveArtifact(client, source.mapId, kind, { system: source.system, revision: source.revision });
+  if (resolved.row?.generation_id !== source.generationId || resolved.metadata.status !== 'fresh'
+    || resolved.metadata.sourceRevision !== source.revision) throw new ArtifactError(503, 'artifact_safety_not_ready');
+  return resolved;
+}
 const hydrate = (row: Stored) => ({ ...row.record, created_at: new Date(row.record.created_at), updated_at: new Date(row.record.updated_at) });
 export async function publishArtifact<T extends Record<string, any>>(source: ArtifactSource, actorId: string, write: (client: PoolClient) => Promise<T>): Promise<T> {
   if (actorId.toLowerCase() !== source.actorId.toLowerCase()) throw new ArtifactError(404, 'not_found');
   return revisionTransaction(pool, async client => {
-    await lockOwner(client, source.mapId, actorId);
-    if (await inputs(client, source.mapId, source.kind) !== source.fingerprint) throw new ArtifactError(409, 'artifact_source_changed');
-    await lockArtifactRows(client, source.mapId, source.kind);
-    const rows = await storedArtifacts(client, source.mapId, source.kind);
+    const { map } = await lockOwner(client, source.mapId, actorId);
+    let readmeRows: Stored[] | undefined;
+    if (source.kind === 'readme') {
+      await lockArtifactRows(client, source.mapId, source.kind);
+      readmeRows = await storedArtifacts(client, source.mapId, source.kind);
+      const state = await readmeProtection(client, source.mapId, map.current_revision, readmeRows);
+      allowReadmeGeneration(state.protection.required);
+      const binding = source.readmeBinding;
+      if (!binding || binding.canonicalText !== await readmeCanonicalText(client, source.mapId)
+        || binding.policy !== ARTIFACT_POLICY || binding.generatorVersion !== generatorVersion('readme')
+        || binding.protectionToken !== state.evidenceToken || !schemaJsonEqual(binding.protection, state.protection) || source.key !== String(source.revision)
+        || source.fingerprint !== inputFingerprint('readme', binding.canonicalText)) throw new ArtifactError(409, 'artifact_source_changed');
+    }
+    // Artifact edits can advance the revision without changing canonical inputs.
+    // Recheck AFTER the parent lock; a matching input hash alone is insufficient.
+    const guardHead = revisionHeadCas(source.kind);
+    if (guardHead && map.current_revision !== source.revision) throw new ArtifactError(409, 'artifact_source_changed');
+    const fingerprint = await inputs(client, source.mapId, source.kind);
+    if (fingerprint !== source.fingerprint) throw new ArtifactError(409, 'artifact_source_changed');
+    if (!readmeRows) await lockArtifactRows(client, source.mapId, source.kind);
+    const rows = readmeRows ?? await storedArtifacts(client, source.mapId, source.kind);
     const previous = rows.find(row => keyOf(source.kind, row) === source.key);
+    const head = guardHead ? artifactHead(source.kind, rows, fingerprint, map.current_revision) : undefined;
     // Same in-process work identity can recover an uncertain COMMIT only while
     // still the matching current publication. No duplicate usage write occurs.
-    if (previous?.generation_id === source.generationId && verifiedPayload(previous)) return hydrate(previous) as unknown as T;
+    if (previous?.generation_id === source.generationId && verifiedPayload(previous)
+      && (!guardHead || token(head) === token(previous))) {
+      if (source.kind === 'readme' && (previous.provenance?.source_revision !== source.revision
+        || freshness('readme', previous, fingerprint, map.current_revision).status !== 'fresh')) {
+        throw new ArtifactError(409, 'artifact_publication_conflict');
+      }
+      return hydrate(previous) as unknown as T;
+    }
+    if (source.kind === 'readme' && !schemaJsonEqual(source.readmeBinding!.head, readmeHeadEvidence(head))) {
+      throw new ArtifactError(409, 'artifact_publication_conflict');
+    }
+    // Compare exact generation/content across ALL slots, not version/UUID order.
+    // Missing capture metadata fails closed; null explicitly means no head.
+    if (guardHead && token(head) !== source.headToken) throw new ArtifactError(409, 'artifact_publication_conflict');
     if (token(previous) !== source.slotToken) throw new ArtifactError(409, 'artifact_publication_conflict');
     await archiveUnverified(client, source.kind, previous);
     const result = await write(client); // Existing upsert and usage accounting.

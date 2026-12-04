@@ -1,0 +1,56 @@
+{
+  "fixtureVersion": 1,
+  "stage": "README R7",
+  "nativeEvidence": false,
+  "evidence": "Explicit reviewed-publication source transition; retains historical DB/ADR/S4K HTTP packets and original R6 pins. Not an R8 history fixture handoff.",
+  "retained": [
+    {
+      "path": "tests/fixtures/readme-r6-source-transition.json",
+      "bytes": 2238,
+      "sha256": "664735c46af189c03d81bf4ec77472cc73f171ef9965b90b168220f1b95da61d",
+      "normalizedLfSha256": "664735c46af189c03d81bf4ec77472cc73f171ef9965b90b168220f1b95da61d"
+    },
+    {
+      "path": "tests/fixtures/readme-r6-source-transition.mjs",
+      "bytes": 1856,
+      "sha256": "f78f317f40fa250efd5250dadfab6145d857ec3809f6c9a7d17a9b686b839690",
+      "normalizedLfSha256": "f78f317f40fa250efd5250dadfab6145d857ec3809f6c9a7d17a9b686b839690"
+    }
+  ],
+  "transitions": [
+    {
+      "before": {
+        "path": "src/services/changes/engine.ts",
+        "bytes": 42363,
+        "sha256": "edb11bcd5795298a5ae22494d8be7050987feeb2b9af834c2982bc30aae5463d",
+        "normalizedLfSha256": "edb11bcd5795298a5ae22494d8be7050987feeb2b9af834c2982bc30aae5463d"
+      },
+      "after": {
+        "path": "src/services/changes/engine.ts",
+        "bytes": 42891,
+        "sha256": "44950fe73461c4ee2587fcc1396d5bbcefa12e2752f46928cb99325bce706ae0",
+        "normalizedLfSha256": "44950fe73461c4ee2587fcc1396d5bbcefa12e2752f46928cb99325bce706ae0"
+      }
+    }
+  ],
+  "implementation": [
+    {
+      "path": "src/services/changes/engine.ts",
+      "bytes": 42891,
+      "sha256": "44950fe73461c4ee2587fcc1396d5bbcefa12e2752f46928cb99325bce706ae0",
+      "normalizedLfSha256": "44950fe73461c4ee2587fcc1396d5bbcefa12e2752f46928cb99325bce706ae0"
+    },
+    {
+      "path": "src/services/changes/readmeCommit.ts",
+      "bytes": 20901,
+      "sha256": "201aa6a43805f288000acb3656afd774ac5e7dda341356ef549f7b712f238d72",
+      "normalizedLfSha256": "201aa6a43805f288000acb3656afd774ac5e7dda341356ef549f7b712f238d72"
+    },
+    {
+      "path": "src/services/artifacts/readmePublication.ts",
+      "bytes": 3363,
+      "sha256": "d83a2b39d9ee664e11db15b7ffade9427a9bf94d7966514d06454e2c45eb00e6",
+      "normalizedLfSha256": "d83a2b39d9ee664e11db15b7ffade9427a9bf94d7966514d06454e2c45eb00e6"
+    }
+  ]
+}

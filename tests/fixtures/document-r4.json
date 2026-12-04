@@ -1,0 +1,25 @@
+{
+  "bsonTypes": {
+    "objectId":"objectId","string":"string","integer":"int","bigint":"long",
+    "decimal":"decimal","boolean":"bool","datetime":"date","date":"date",
+    "object":"object","array":"array","enum":"string"
+  },
+  "labels":["","Paid","paid","\u00e9","e\u0301","x ","a'b","slash\\value","line\n\tbreak","\ud83d\ude00","\u2028\u2029"],
+  "specialCollection":{
+    "entityId":"audit","collectionName":"audit.logs",
+    "extension":{"__proto__":{"keep":[2,1]},"constructor":"raw metadata"},
+    "fields":[
+      {"name":"__proto__","type":"object","required":true,"enumValues":null,"relation":null,"extra":{"__proto__":{"literal":true}}},
+      {"name":"constructor","type":"integer","required":false,"enumValues":null,"relation":null},
+      {"name":"prototype","type":"enum","required":true,"enumValues":["","__proto__","constructor"],"relation":null},
+      {"name":"hasOwnProperty","type":"boolean","required":false,"enumValues":null,"relation":null},
+      {"name":"cost$usd","type":"decimal","required":true,"enumValues":null,"relation":null},
+      {"name":"id","type":"string","required":true,"enumValues":null,"relation":null,"extra":{"order":[3,1,2]}},
+      {"name":"_id","type":"objectId","required":false,"enumValues":null,"relation":null}
+    ]
+  },
+  "generatedCollections":[
+    {"entityId":"user","collectionName":"users","fields":[{"name":"id","type":"objectId","required":true,"enumValues":null,"relation":null}]},
+    {"entityId":"team","collectionName":"teams","fields":[{"name":"_id","type":"objectId","required":false,"enumValues":null,"relation":null}]}
+  ]
+}

@@ -17,7 +17,12 @@ export const ARTIFACTS = {
 export type ArtifactType = keyof typeof ARTIFACTS;
 export const artifactTypes = Object.keys(ARTIFACTS) as ArtifactType[];
 export const digest = (text: string) => createHash('sha256').update(text).digest('hex');
-export const generatorVersion = (kind: ArtifactType) => `${kind}:s5a-1`;
+export const generatorVersion = (kind: ArtifactType) => kind === 'adrs' ? 'adrs:derived-d1-v1'
+  : kind === 'readme' ? 'readme:hybrid-v1' : `${kind}:s5a-1`;
+// Serialization identity is separate from generator/provenance freshness.
+export const rendererVersion = (kind: ArtifactType) => kind === 'relational_schema' ? 'relational-schema-render:v2'
+  : kind === 'document_schema' ? 'document-schema-render:v2' : kind === 'adrs' ? 'adrs-render:v2'
+    : kind === 'readme' ? 'readme-render:v2' : 's5a-1';
 // Deliberately identical to existing ADR storage hashing; not the provenance hash.
 export const legacyTechArchHash = (system: MapprSystem) => digest(JSON.stringify({ techStack: system.techStack, architecture: system.architecture }));
 export function storageKey(kind: ArtifactType, system: MapprSystem, revision: number): string {

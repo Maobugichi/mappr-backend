@@ -57,6 +57,7 @@ async function query(text, values = []) {
     return { rows: state.maps.get(values[0])?.anon_id === values[1] ? [{}] : [] };
   }
   if (sql === 'BEGIN') { state.transactions++; return { rows: [] }; }
+  if (sql === 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY') { state.readTransactions=(state.readTransactions??0)+1;return {rows:[]}; }
   if (sql === 'COMMIT') { state.commits++; return { rows: [] }; }
   if (sql === 'ROLLBACK') return { rows: [] };
   if (sql === 'SELECT 1') return { rows: [{}] };
@@ -65,8 +66,10 @@ async function query(text, values = []) {
     return { rows: row ? [row] : [] };
   }
   if (/^SELECT COALESCE\(MAX\(version\)/.test(sql)) return { rows: [{ version: state.version, max_version: state.version }] };
-  if (sql.startsWith('SELECT version, data FROM map_versions')) return { rows: [1, 2].map(version => ({ version, data: system })) };
-  if (sql.startsWith('SELECT version, summary, created_at FROM map_versions')) return { rows: [{ version: state.version, summary: 'Fixture version', created_at: time }] };
+  if (sql.startsWith('/* history:diff */')) return { rows: [1, 2].map(version => ({ version, data: system })) };
+  if (sql.startsWith('/* history:versions */')) return { rows: [{ version: state.version, summary: 'Fixture version', created_at: time }] };
+  if (sql.startsWith('/* history:diff-owner */')) return { rows: state.maps.get(values[0])?.anon_id===values[1]?[{id:values[0]}]:[], rowCount:state.maps.get(values[0])?.anon_id===values[1]?1:0 };
+  if (sql.startsWith('/* readme-history:events */')) return {rows:[],rowCount:0};
   if (sql.startsWith('INSERT INTO maps ')) {
     state.writes++;
     const id = randomUUID();
@@ -132,7 +135,17 @@ mock.module(new URL('../../src/services/aiClient.ts', import.meta.url).href, { n
 // This suite isolates S2 authorization/legacy serialization from S5 storage.
 // The S5 suite exercises the real provenance helper and export middleware.
 mock.module(new URL('../../src/services/artifacts/provenance.ts', import.meta.url).href, { namedExports: {
+  ArtifactError: class ArtifactError extends Error {},
+  artifactReadTransaction: async work => { await query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');try{return await work({query});}finally{await query('ROLLBACK');} },
+  freshness: () => { throw new Error('ADR history is outside this S2 fixture'); },
   artifactInventory: async () => ({ artifactFreshness: {}, artifactImpacts: [] }),
+  resolveArtifact: async () => { throw new Error('Artifact-bound previews are outside this S2 fixture'); },
+  artifactIdentityToken: () => { throw new Error('Artifact-bound previews are outside this S2 fixture'); },
+  lockArtifactRows: async () => { throw new Error('Artifact-bound previews are outside this S2 fixture'); },
+  readmeProtection: async () => { throw new Error('README preview protection is outside this S2 fixture'); },
+  storedArtifacts: async () => { throw new Error('README preview capture is outside this S2 fixture'); },
+  publishApiContractReview: async () => { throw new Error('Artifact commits are outside this S2 fixture'); },
+  publishSchemaReview: async () => { throw new Error('Artifact commits are outside this S2 fixture'); },
   captureArtifactSource: async (id, actorId, kind) => ({ mapId: id, actorId, kind, system: state.maps.get(id).data,
     revision: state.version, key: hash }),
   publishArtifact: async (_source, _actorId, work) => {

@@ -94,7 +94,7 @@ router.get('/maps/:id/adrs/markdown', async (req, res) => {
       return res.status(404).json({ error: 'not_found' });
     }
 
-    const markdown = renderAdrs(row.adrs as Adr[], system.meta.productName);
+    const markdown = renderAdrs(row.adrs as Adr[], system.meta.productName, system);
     res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
     return res.send(markdown);
   } catch (err) {

@@ -1,0 +1,25 @@
+{
+  "labels": [
+    {"value":"","hex":""},
+    {"value":"Paid","hex":"50616964"},
+    {"value":"paid","hex":"70616964"},
+    {"value":"\u00e9","hex":"c3a9"},
+    {"value":"e\u0301","hex":"65cc81"},
+    {"value":"trail ","hex":"747261696c20"},
+    {"value":"a'b","hex":"612762"},
+    {"value":"slash\\value","hex":"736c6173685c76616c7565"},
+    {"value":"line\nbreak","hex":"6c696e650a627265616b"},
+    {"value":"tab\tvalue","hex":"7461620976616c7565"},
+    {"value":"\ud83d\ude00","hex":"f09f9880"},
+    {"value":"\u0001\u0007\u000b\u000c\u001b\u007f","hex":"01070b0c1b7f"},
+    {"value":"\r\n","hex":"0d0a"},
+    {"value":"x","hex":"78"},
+    {"value":"x ","hex":"7820"}
+  ],
+  "mysqlOptions":"ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin",
+  "mysqlOrdinaryTypes": {
+    "uuid":"char(36)","string":"varchar(255)","text":"text","integer":"int",
+    "bigint":"bigint","decimal":"decimal(12,2)","boolean":"boolean",
+    "datetime":"datetime","date":"date","json":"json"
+  }
+}

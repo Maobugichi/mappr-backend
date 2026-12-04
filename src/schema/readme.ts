@@ -1,6 +1,25 @@
 import { z } from 'zod';
 import { Type } from '@google/genai';
 
+// README objects have required, declared own JSON data keys. Zod strict object
+// projection alone can silently drop __proto__; reject extras BEFORE projection.
+// Retained legacy step metadata deliberately does not use this schema builder.
+export function readmeObjectSchema<S extends z.ZodRawShape>(shape: S) {
+  const keys = new Set(Object.keys(shape));
+  return z.preprocess((value, ctx) => {
+    if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+      const descriptors = Object.getOwnPropertyDescriptors(value), ownKeys = Reflect.ownKeys(descriptors);
+      const prototype = Object.getPrototypeOf(value);
+      if ((prototype !== Object.prototype && prototype !== null) || ownKeys.length !== keys.size
+        || ownKeys.some(key => typeof key !== 'string' || !keys.has(key)
+          || !Object.hasOwn(descriptors[key]!, 'value') || !descriptors[key]!.enumerable)) {
+        ctx.addIssue({ code: 'custom', message: 'Invalid README object properties.' }); return z.NEVER;
+      }
+    }
+    return value;
+  }, z.strictObject(shape));
+}
+
 // Deliberately small — Features, Tech Stack, Architecture, Roadmap, and
 // the cross-references to other generated artifacts are all assembled
 // in code from data already in the map (see readmeRender.ts). Only
@@ -14,9 +33,10 @@ const GettingStartedStepSchema = z.object({
   command: z.string().nullable(),
 });
 
-export const GeneratedReadmeSchema = z.object({
+export const GeneratedReadmeSchema = readmeObjectSchema({
   overview: z.string(),
-  gettingStarted: z.array(GettingStartedStepSchema),
+  // Strict only at new generation: saved legacy steps may retain extensions.
+  gettingStarted: z.array(readmeObjectSchema(GettingStartedStepSchema.shape)),
 });
 
 export type GettingStartedStep = z.infer<typeof GettingStartedStepSchema>;

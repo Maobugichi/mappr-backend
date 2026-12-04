@@ -19,7 +19,7 @@ const valid = summary => ({ text: JSON.stringify({ summary }) });
 function reset() { calls = []; queries = []; counts = { user: 0, global: 0 };
   gemini = async () => valid('Generated summary'); groq = async () => ({ choices: [{ message: { content: JSON.stringify({ summary: 'Fallback summary' }) } }] }); }
 reset();
-mock.module('@google/genai', { namedExports: { GoogleGenAI: class {
+mock.module('@google/genai', { namedExports: { Type: { OBJECT: 'OBJECT', ARRAY: 'ARRAY', STRING: 'STRING', INTEGER: 'INTEGER', NUMBER: 'NUMBER', BOOLEAN: 'BOOLEAN' }, GoogleGenAI: class {
   constructor() { constructors++; }
   models = { generateContent: async request => { calls.push({ provider: 'gemini', request }); return gemini(request); } };
 } } });
@@ -36,10 +36,49 @@ const { generateStructured, AIGenerationError } = await import('../../src/servic
 const { createPreviewAdmission, blockedPreviewAdmission } = await import('../../src/services/changes/admission.ts');
 const { checkRateLimits, FREE_DAILY_LIMIT, GLOBAL_DAILY_CEILING } = await import('../../src/services/rateLimit.ts');
 const { SummaryOutputSchema } = await import('../../src/schema/changeProposal.ts');
-const { createArchitectureProvider, createTechStackProvider, createDatabaseProvider } = await import('../../src/services/changes/provider.ts');
+const { createArchitectureProvider, createTechStackProvider, createDatabaseProvider, createDesignSystemProvider, createDevelopmentPlanProvider, createApiContractProvider,
+  createRelationalSchemaProvider, createDocumentSchemaProvider } = await import('../../src/services/changes/provider.ts');
 const signal = () => new AbortController().signal;
+const apiContext = { activeView: 'api_contract', selectedTarget: null };
+const apiArtifact = { endpoints: [{ id: 'orders', method: 'GET', path: '/orders', summary: 'List orders', featureIds: [], entityIds: [],
+  access: 'public', queryParams: [], bodyFields: [], successStatus: 200, responseFields: [], errors: [], extension: 17 }] };
+const apiChange = { operations: [{ op: 'remove_item', collection: 'apiContract.endpoints', key: 'orders' }] };
 const refuses = (work, code) => assert.rejects(work, error => error.code === code);
 const quiet = async work => { const log = mock.method(console, 'error', () => {}); try { return await work(log); } finally { log.mock.restore(); } };
+
+test('S4K B3 API provider passes captured artifact context through existing structured Gemini without inventing schema fields', async () => {
+  reset(); gemini = async () => ({ text: JSON.stringify(apiChange) }); const before = structuredClone(apiArtifact);
+  const result = await createApiContractProvider()(base, userText, signal(), apiContext, apiArtifact);
+  assert.deepEqual(result, apiChange); assert.deepEqual(apiArtifact, before); assert.equal(calls.length, 1);
+  const { contents, config } = calls[0].request; assert.match(contents, /untrusted data/); assert.match(contents, /saved API Contract artifact/);
+  assert.ok(contents.includes(JSON.stringify(apiArtifact))); assert.ok(contents.includes(JSON.stringify(apiContext)));
+  assert.deepEqual(config.responseSchema.required, ['operations']);
+  const endpoint = config.responseSchema.properties.operations.items.anyOf[0].properties.value;
+  assert.deepEqual(endpoint.properties.method.enum, ['GET','POST','PUT','PATCH','DELETE']);
+  assert.equal('requestSchema' in endpoint.properties, false); assert.ok(config.abortSignal instanceof AbortSignal);
+});
+
+test('S4K B3 API malformed output corrects/falls back using strict shared providers with sanitized diagnostics', async () => quiet(async log => {
+  reset(); let n = 0; gemini = async () => ({ text: JSON.stringify(++n === 1 ? { ...apiChange, summary: userText } : apiChange) });
+  assert.deepEqual(await createApiContractProvider()(base, userText, signal(), apiContext, apiArtifact), apiChange);
+  assert.equal(calls.length, 2); assert.match(calls[1].request.contents, /previous response did not match the schema/);
+  reset(); gemini = async () => { throw new Error(userText); };
+  groq = async () => ({ choices: [{ message: { content: JSON.stringify(apiChange) } }] });
+  assert.deepEqual(await createApiContractProvider()(base, userText, signal(), apiContext, apiArtifact), apiChange);
+  const request = calls.find(call => call.provider === 'groq').request;
+  assert.equal(request.response_format.json_schema.name, 'api_contract_change');
+  assert.equal(request.response_format.json_schema.schema.additionalProperties, false);
+  assert.equal(JSON.stringify(log.mock.calls).includes(userText), false);
+}));
+
+test('S4K B3 API timeout/cancellation keep bounded provider failures and avoid a second generation', async () => {
+  reset(); gemini = async () => new Promise(() => {});
+  await refuses(() => createApiContractProvider({ timeoutMs: 10 })(base, userText, signal(), apiContext, apiArtifact), 'generation_timeout');
+  assert.equal(calls.length, 1);
+  reset(); const parent = new AbortController(); parent.abort();
+  await refuses(() => createApiContractProvider()(base, userText, parent.signal, apiContext, apiArtifact), 'generation_timeout');
+  assert.equal(calls.length, 0);
+});
 
 test('S4C real adapter calls shared Gemini with the exact strict summary prompt/schema and cancellation options', async () => {
   reset(); const before = structuredClone(base); const output = await generateOverviewSummary(base, userText, signal());
@@ -195,6 +234,72 @@ test('S4H Database repeated invalid output and timeout are bounded, sanitized an
   assert.equal(calls.length, 1); assert.equal(calls[0].request.config.abortSignal.aborted, true); late.reject(new Error(userText)); await new Promise(done => setImmediate(done));
 }));
 
+const planOutput = { operations: [{ op: 'upsert_item', collection: 'developmentPlan', value: { phase: 1, title: 'Foundation', items: [{ description: 'Configure CI', relatedFeatures: [] }] } }] };
+const planContext = { activeView: 'development_plan', selectedTarget: null };
+test('S4J plan provider uses canonical numeric phases and description/relatedFeatures item schema through shared Gemini', async () => {
+  reset(); gemini = async () => ({ text: JSON.stringify(planOutput) }); const before = structuredClone(base);
+  assert.deepEqual(await createDevelopmentPlanProvider()(base, userText, signal(), planContext), planOutput); assert.deepEqual(base, before);
+  const request = calls[0].request; assert.match(request.contents, /untrusted data/); assert.match(request.contents, /Tasks have no IDs/);
+  assert.ok(request.contents.includes(JSON.stringify(planContext))); assert.ok(request.contents.includes(userText));
+  const variants = request.config.responseSchema.properties.operations.items.anyOf; assert.equal(variants.length, 2);
+  assert.equal(variants[0].properties.value.properties.phase.type, 'INTEGER'); assert.deepEqual(variants[0].properties.value.properties.items.items.required, ['description', 'relatedFeatures']);
+  assert.ok(request.config.abortSignal instanceof AbortSignal);
+});
+test('S4J malformed plan output corrects and falls back through existing strict shared providers', async () => quiet(async log => {
+  reset(); let n = 0; gemini = async () => ({ text: JSON.stringify(++n === 1 ? { ...planOutput, milestones: [] } : planOutput) });
+  const generate = createDevelopmentPlanProvider(); assert.deepEqual(await generate(base, userText, signal(), planContext), planOutput);
+  assert.equal(calls.length, 2); assert.match(calls[1].request.contents, /previous response did not match the schema/);
+  reset(); gemini = async () => { throw new Error(userText); }; groq = async () => ({ choices: [{ message: { content: JSON.stringify(planOutput) } }] });
+  assert.deepEqual(await generate(base, userText, signal(), planContext), planOutput); const call = calls.find(value => value.provider === 'groq');
+  assert.equal(call.request.response_format.json_schema.name, 'development_plan_change'); assert.equal(call.request.response_format.json_schema.schema.additionalProperties, false);
+  assert.equal(JSON.stringify(log.mock.calls).includes(userText), false);
+}));
+test('S4J plan invalid output, timeout and cancellation preserve bounded sanitized failures', async () => quiet(async log => {
+  reset(); const invalid = { operations: [{ op: 'upsert_item', collection: 'developmentPlan', value: { phase: 1, title: 'Foundation', items: [{ id: 'fake', description: 'Setup', relatedFeatures: [] }] } }] };
+  gemini = async () => ({ text: JSON.stringify(invalid) }); groq = async () => ({ choices: [{ message: { content: JSON.stringify(invalid) } }] });
+  await refuses(() => createDevelopmentPlanProvider()(base, userText, signal(), planContext), 'change_generation_failed'); assert.equal(calls.length, 8);
+  assert.equal(JSON.stringify(log.mock.calls).includes(userText), false);
+  reset(); const abort = new AbortController(); abort.abort(); await refuses(() => createDevelopmentPlanProvider()(base, userText, abort.signal, planContext), 'generation_timeout'); assert.equal(calls.length, 0);
+  const late = deferred(); gemini = () => late.promise;
+  await refuses(() => createDevelopmentPlanProvider({ timeoutMs: 10 })(base, userText, signal(), planContext), 'generation_timeout');
+  assert.equal(calls.length, 1); assert.equal(calls[0].request.config.abortSignal.aborted, true); late.reject(new Error(userText)); await new Promise(done => setImmediate(done));
+}));
+
+const designOutput = { operations: [{ op: 'upsert_item', collection: 'designSystem.colors', value: { token: 'primary', value: '#008800' } },
+  { op: 'upsert_item', collection: 'designSystem.components', value: { name: 'Card', description: 'Content container.' } }] };
+const designContext = { activeView: 'design-system', selectedTarget: null };
+test('S4I Design System provider calls shared Gemini with canonical token/component schema and context', async () => {
+  reset(); gemini = async () => ({ text: JSON.stringify(designOutput) }); const before = structuredClone(base);
+  assert.deepEqual(await createDesignSystemProvider()(base, userText, signal(), designContext), designOutput); assert.deepEqual(base, before);
+  const request = calls[0].request; assert.match(request.contents, /untrusted data/); assert.match(request.contents, /no themes, variants/);
+  assert.ok(request.contents.includes(JSON.stringify(designContext))); assert.ok(request.contents.includes(userText));
+  const variants = request.config.responseSchema.properties.operations.items.anyOf; assert.equal(variants.length, 3);
+  assert.deepEqual(variants[0].properties.value.required, ['token', 'value']); assert.deepEqual(variants[1].properties.value.required, ['name', 'description']);
+  assert.ok(request.config.abortSignal instanceof AbortSignal);
+});
+
+test('S4I Design System unsupported output corrects then falls back through existing strict shared providers', async () => quiet(async log => {
+  reset(); let n = 0; gemini = async () => ({ text: JSON.stringify(++n === 1 ? { ...designOutput, css: userText } : designOutput) });
+  const generate = createDesignSystemProvider(); assert.deepEqual(await generate(base, userText, signal(), designContext), designOutput);
+  assert.equal(calls.length, 2); assert.match(calls[1].request.contents, /previous response did not match the schema/);
+  reset(); gemini = async () => { throw new Error(userText); }; groq = async () => ({ choices: [{ message: { content: JSON.stringify(designOutput) } }] });
+  assert.deepEqual(await generate(base, userText, signal(), designContext), designOutput);
+  const call = calls.find(value => value.provider === 'groq'); assert.equal(call.request.response_format.json_schema.name, 'design_system_change');
+  assert.equal(call.request.response_format.json_schema.schema.additionalProperties, false); assert.ok(call.options.signal instanceof AbortSignal);
+  assert.equal(JSON.stringify(log.mock.calls).includes(userText), false);
+}));
+
+test('S4I Design System bounded invalid output, cancellation and timeout preserve sanitized failure behavior', async () => quiet(async log => {
+  reset(); const invalid = { operations: [{ op: 'upsert_item', collection: 'designSystem.components', value: { name: 'Button', description: 'Action', variants: [] } }] };
+  gemini = async () => ({ text: JSON.stringify(invalid) }); groq = async () => ({ choices: [{ message: { content: JSON.stringify(invalid) } }] });
+  await refuses(() => createDesignSystemProvider()(base, userText, signal(), designContext), 'change_generation_failed'); assert.equal(calls.length, 8);
+  assert.equal(JSON.stringify(log.mock.calls).includes(userText), false);
+  reset(); const abort = new AbortController(); abort.abort(); await refuses(() => createDesignSystemProvider()(base, userText, abort.signal, designContext), 'generation_timeout'); assert.equal(calls.length, 0);
+  const late = deferred(); gemini = () => late.promise;
+  await refuses(() => createDesignSystemProvider({ timeoutMs: 10 })(base, userText, signal(), designContext), 'generation_timeout');
+  assert.equal(calls.length, 1); assert.equal(calls[0].request.config.abortSignal.aborted, true); late.reject(new Error(userText)); await new Promise(done => setImmediate(done));
+}));
+
 const techStackOutput = { operations: [{ op: 'upsert_item', collection: 'techStack', value: {
   category: 'Database', choice: 'SQLite', rationale: 'Embedded local persistence.' } }] };
 const stackContext = { activeView: 'tech-stack', selectedTarget: null };
@@ -249,3 +354,44 @@ test('pricing-neutral ledger adapter denies existing quota exhaustion and passes
   assert.deepEqual(events.map(e => e[0]), ['reserve','ready','failed']); assert.ok(events.every(e => e[1] === client && e[2] === intent));
   assert.equal(Object.hasOwn(intent, 'price'), false); assert.equal(Object.hasOwn(intent, 'credits'), false);
 });
+
+for (const kind of ['relational_schema','document_schema']) {
+  const sql = kind === 'relational_schema', root = sql ? 'tables' : 'collections', domain = sql ? 'relationalSchema' : 'documentSchema';
+  const value = sql ? { entityId: 'new', tableName: 'new_table', columns: [{ name: 'id', type: 'uuid', nullable: false, primaryKey: true, references: null, enumValues: null }] }
+    : { entityId: 'new', collectionName: 'new_collection', fields: [{ name: 'id', type: 'objectId', required: false, enumValues: null, relation: null }] };
+  const output = { operations: [{ op: 'upsert_item', collection: domain + '.' + root, value }] }, context = { activeView: kind, selectedTarget: null };
+  const create = sql ? createRelationalSchemaProvider : createDocumentSchemaProvider, artifact = { [root]: [] };
+  test(`R8 ${kind} uses the shared structured adapter with exact complete container schema and cancellation`, async () => {
+    reset(); gemini = async () => ({ text: JSON.stringify(output) });
+    const before = structuredClone(base); assert.deepEqual(await create()(base, userText, signal(), context, artifact), output);
+    assert.deepEqual(base, before); assert.deepEqual(artifact, { [root]: [] }); assert.equal(calls.length, 1);
+    const request = calls[0].request; assert.match(request.contents, /untrusted data/); assert.match(request.contents, /No|no|Never/);
+    assert.ok(request.contents.includes(userText)); assert.ok(request.contents.includes(JSON.stringify(context)));
+    assert.deepEqual(request.config.responseSchema.required, ['operations']); const variants = request.config.responseSchema.properties.operations.items.anyOf;
+    assert.deepEqual(variants[0].properties.collection.enum, [domain + '.' + root]); assert.deepEqual(variants[1].required, ['op','collection','key']);
+    assert.deepEqual(variants[0].properties.value.required, sql ? ['entityId','tableName','columns'] : ['entityId','collectionName','fields']);
+    assert.ok(request.config.abortSignal instanceof AbortSignal);
+  });
+  test(`R8 ${kind} strict correction/fallback retains raw identities and rejects unsupported provider properties`, async () => quiet(async log => {
+    reset(); let attempt = 0; gemini = async () => ({ text: JSON.stringify(++attempt === 1 ? { ...output, summary: userText } : output) });
+    assert.deepEqual(await create()(base, userText, signal(), context, artifact), output); assert.equal(calls.length, 2);
+    assert.match(calls[1].request.contents, /previous response did not match the schema/);
+    reset(); gemini = async () => { throw new Error(userText); }; groq = async () => ({ choices: [{ message: { content: JSON.stringify(output) } }] });
+    assert.deepEqual(await create()(base, userText, signal(), context, artifact), output);
+    const call = calls.find(call => call.provider === 'groq'); assert.equal(call.request.response_format.json_schema.name, kind + '_change');
+    const schema = call.request.response_format.json_schema.schema; assert.equal(schema.additionalProperties, false);
+    assert.equal(JSON.stringify(log.mock.calls).includes(userText), false);
+  }));
+  test(`R8 ${kind} bounded malformed output/cancellation/timeout are sanitized without artifact or canonical changes`, async () => quiet(async log => {
+    reset(); const invalid = structuredClone(output); invalid.operations[0].value.unsupported = userText;
+    gemini = async () => ({ text: JSON.stringify(invalid) }); groq = async () => ({ choices: [{ message: { content: JSON.stringify(invalid) } }] });
+    await refuses(() => create()(base, userText, signal(), context, artifact), 'change_generation_failed'); assert.equal(calls.length, 8);
+    assert.equal(JSON.stringify(log.mock.calls).includes(userText), false);
+    reset(); const cancelled = new AbortController(); cancelled.abort();
+    await refuses(() => create()(base, userText, cancelled.signal, context, artifact), 'generation_timeout'); assert.equal(calls.length, 0);
+    const late = deferred(); gemini = () => late.promise;
+    await refuses(() => create({ timeoutMs: 10 })(base, userText, signal(), context, artifact), 'generation_timeout');
+    assert.equal(calls.length, 1); assert.equal(calls[0].request.config.abortSignal.aborted, true);
+    late.reject(new Error(userText)); await new Promise(done => setImmediate(done));
+  }));
+}

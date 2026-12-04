@@ -1,0 +1,92 @@
+{
+  "fixtureVersion": 1,
+  "stage": "README R8",
+  "nativeEvidence": false,
+  "evidence": "Explicit read-only history/privacy extension. The sole changed R7 implementation entry adds an export of its existing pure receipt verifier; earlier pins/captures are retained.",
+  "retained": [
+    {
+      "path": "tests/fixtures/readme-r6-source-transition.json",
+      "bytes": 2238,
+      "sha256": "664735c46af189c03d81bf4ec77472cc73f171ef9965b90b168220f1b95da61d",
+      "normalizedLfSha256": "664735c46af189c03d81bf4ec77472cc73f171ef9965b90b168220f1b95da61d"
+    },
+    {
+      "path": "tests/fixtures/readme-r6-source-transition.mjs",
+      "bytes": 1856,
+      "sha256": "f78f317f40fa250efd5250dadfab6145d857ec3809f6c9a7d17a9b686b839690",
+      "normalizedLfSha256": "f78f317f40fa250efd5250dadfab6145d857ec3809f6c9a7d17a9b686b839690"
+    },
+    {
+      "path": "tests/fixtures/readme-r7-source-transition.json",
+      "bytes": 2250,
+      "sha256": "75eeafd0fccc0eb8ec166db90c8fd8e88d022debb580e6c2fa60ac787dbb0a89",
+      "normalizedLfSha256": "75eeafd0fccc0eb8ec166db90c8fd8e88d022debb580e6c2fa60ac787dbb0a89"
+    },
+    {
+      "path": "tests/fixtures/readme-r7-source-transition.mjs",
+      "bytes": 2279,
+      "sha256": "7dd9ad436038d91eda2eff9954204ea83990db3658e3f3e5456acb28cbb1621d",
+      "normalizedLfSha256": "7dd9ad436038d91eda2eff9954204ea83990db3658e3f3e5456acb28cbb1621d"
+    }
+  ],
+  "transitions": [
+    {
+      "before": {
+        "path": "src/services/changes/readmeCommit.ts",
+        "bytes": 20901,
+        "sha256": "201aa6a43805f288000acb3656afd774ac5e7dda341356ef549f7b712f238d72",
+        "normalizedLfSha256": "201aa6a43805f288000acb3656afd774ac5e7dda341356ef549f7b712f238d72"
+      },
+      "after": {
+        "path": "src/services/changes/readmeCommit.ts",
+        "bytes": 21031,
+        "sha256": "83a12bee84dfa031ce46f71e3bc4c6f76f0b97803f511dbf5251f4516076e0a4",
+        "normalizedLfSha256": "83a12bee84dfa031ce46f71e3bc4c6f76f0b97803f511dbf5251f4516076e0a4"
+      }
+    }
+  ],
+  "implementation": [
+    {
+      "path": "src/app.ts",
+      "bytes": 3323,
+      "sha256": "894c55b197b8655c12debd11b6976d8c96f183ef234fa0aadba4fcea07dbc48c",
+      "normalizedLfSha256": "894c55b197b8655c12debd11b6976d8c96f183ef234fa0aadba4fcea07dbc48c"
+    },
+    {
+      "path": "src/routes/iterate.ts",
+      "bytes": 8482,
+      "sha256": "02014ff8f098a8c11ee5411b2a1adad38038e1568146a493fe3fba98c96a1fcf",
+      "normalizedLfSha256": "80256167e0254791555710f97872fcbdf097541fb67bcf26391304875210e9ce"
+    },
+    {
+      "path": "src/routes/diff.ts",
+      "bytes": 5818,
+      "sha256": "1b2996673d165223b0241d5e766fe2a9173de1e067c0d66163dd8a4fc72aaaae",
+      "normalizedLfSha256": "bd97bd8479146a9ebe19ac8cced9052f155963c528ead53916608a5a79a34a98"
+    },
+    {
+      "path": "src/routes/readmeHistory.ts",
+      "bytes": 1643,
+      "sha256": "67813a021c2a97f14793eb5fccfdcdadf87836f03a8b560b95fbe62cd3319856",
+      "normalizedLfSha256": "67813a021c2a97f14793eb5fccfdcdadf87836f03a8b560b95fbe62cd3319856"
+    },
+    {
+      "path": "src/services/readmeHistory.ts",
+      "bytes": 10211,
+      "sha256": "8ac771af429ffe9a61bc85ddba7397dad42d869fa13c6db9832aa55e83b79dda",
+      "normalizedLfSha256": "8ac771af429ffe9a61bc85ddba7397dad42d869fa13c6db9832aa55e83b79dda"
+    },
+    {
+      "path": "src/services/readmeHistoryEvidence.ts",
+      "bytes": 6084,
+      "sha256": "60f092f04090f58b5d0263f56bb0866f2fbf51e479afe6db4fcd348e8e2ba86c",
+      "normalizedLfSha256": "60f092f04090f58b5d0263f56bb0866f2fbf51e479afe6db4fcd348e8e2ba86c"
+    },
+    {
+      "path": "src/services/changes/readmeCommit.ts",
+      "bytes": 21031,
+      "sha256": "83a12bee84dfa031ce46f71e3bc4c6f76f0b97803f511dbf5251f4516076e0a4",
+      "normalizedLfSha256": "83a12bee84dfa031ce46f71e3bc4c6f76f0b97803f511dbf5251f4516076e0a4"
+    }
+  ]
+}

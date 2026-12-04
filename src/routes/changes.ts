@@ -32,10 +32,10 @@ export function createChangesRouter(options: { engine?: ChangeEngine; assertAvai
   const router = Router();
   const engine = options.engine ?? createChangeEngine(pool);
   const available = options.assertAvailable ?? assertChangesAvailable;
-  const respond = (res: Parameters<RequestHandler>[1], error: unknown) => {
+  const respond = (req: Request, res: Parameters<RequestHandler>[1], error: unknown) => {
     const safe = safeChangeError(error);
     if (safe.code === 'preview_in_progress') res.set('Retry-After', '2');
-    return res.status(safe.status).json(safe.body(res.locals.changeRequestId));
+    return res.status(safe.status).json(safe.body(res.locals.changeRequestId, req.body?.context?.activeView));
   };
   router.post('/maps/:id/changes/preview', async (req, res) => {
     try {
@@ -45,7 +45,7 @@ export function createChangesRouter(options: { engine?: ChangeEngine; assertAvai
       const result = await engine.preview(String(req.params.id).toLowerCase(), req.anonId.toLowerCase(), key.toLowerCase(), req.body);
       if (result.replayed) res.set('Idempotency-Replayed', 'true');
       return res.status(201).json(result.response);
-    } catch (error) { return respond(res, error); }
+    } catch (error) { return respond(req, res, error); }
   });
   router.post('/maps/:id/changes/:proposalId/apply', async (req, res) => {
     try {
@@ -55,7 +55,7 @@ export function createChangesRouter(options: { engine?: ChangeEngine; assertAvai
       const result = await engine.apply(String(req.params.id).toLowerCase(), req.anonId.toLowerCase(), proposalId.toLowerCase(), req.body);
       if (result.replayed) res.set('Idempotency-Replayed', 'true');
       return res.json(result.response);
-    } catch (error) { return respond(res, error); }
+    } catch (error) { return respond(req, res, error); }
   });
   router.post('/maps/:id/changes/:proposalId/reject', async (req, res) => {
     try {
@@ -65,7 +65,7 @@ export function createChangesRouter(options: { engine?: ChangeEngine; assertAvai
       const result = await engine.reject(String(req.params.id).toLowerCase(), req.anonId.toLowerCase(), proposalId.toLowerCase(), req.body);
       if (result.replayed) res.set('Idempotency-Replayed', 'true');
       return res.json(result.response);
-    } catch (error) { return respond(res, error); }
+    } catch (error) { return respond(req, res, error); }
   });
   return router;
 }

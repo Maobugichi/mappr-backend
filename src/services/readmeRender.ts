@@ -50,7 +50,8 @@ function renderArchitecture(system: MapprSystem): string {
 }
 
 function renderGettingStarted(steps: GeneratedReadme['gettingStarted']): string {
-  const lines = ['## Getting Started', ''];
+  const lines = ['## Getting Started', '',
+    '> Suggested setup instructions. Mappr has not operationally verified commands, paths, ports or configuration, including after documentation review.', ''];
   steps.forEach((step, i) => {
     lines.push(`${i + 1}. ${step.description}`);
     if (step.command) {
@@ -96,6 +97,8 @@ export function renderReadme(
 ): string {
   const sections = [
     `# ${system.meta.productName}`,
+    '',
+    '> This is documentation prose. Generation or review does not establish architectural approval or operational verification.',
     '',
     ai.overview,
     '',

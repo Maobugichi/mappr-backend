@@ -89,6 +89,8 @@ function diffDevelopmentPlan(
   changed: {
     phase: number;
     titleChanged: boolean;
+    before: DevelopmentPlanPhase;
+    after: DevelopmentPlanPhase;
     items: SimpleArrayDiff<DevelopmentPlanPhase['items'][number]>;
   }[];
 } {
@@ -100,6 +102,8 @@ function diffDevelopmentPlan(
   const changed: {
     phase: number;
     titleChanged: boolean;
+    before: DevelopmentPlanPhase;
+    after: DevelopmentPlanPhase;
     items: SimpleArrayDiff<DevelopmentPlanPhase['items'][number]>;
   }[] = [];
 
@@ -112,7 +116,7 @@ function diffDevelopmentPlan(
     const titleChanged = oldPhase.title !== newPhase.title;
     const items = diffByDeepEquality(oldPhase.items, newPhase.items);
     if (titleChanged || items.added.length > 0 || items.removed.length > 0) {
-      changed.push({ phase: phaseNum, titleChanged, items });
+      changed.push({ phase: phaseNum, titleChanged, before: oldPhase, after: newPhase, items });
     }
   }
 

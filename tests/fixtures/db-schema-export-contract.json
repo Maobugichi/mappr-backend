@@ -1,0 +1,1533 @@
+{
+  "fixtureVersion": 1,
+  "evidence": "Actual offline guarded HTTP captures; real R1–R5 renderers and middleware, read-only mocked PostgreSQL. Typed injections explicitly labeled.",
+  "scenarios": [
+    {
+      "scenarioId": "export.sql.postgres.success",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Valid synthetic UUID PK table."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie",
+          "x-mappr-render-fingerprint": "bd1161135312fb5ef06c6f5c0538239829cd0ba9f4d0ce787ba010184141d793",
+          "x-mappr-current-revision": "1",
+          "x-mappr-artifact-generation": "40000000-0000-4000-8000-000000000001"
+        },
+        "body": "CREATE TABLE \"PRIVATE_SENTINEL_orders\" (\n  \"id\" uuid NOT NULL,\n  CONSTRAINT \"mappr_pk_925e274a00370ea460e26cef\" PRIMARY KEY (\"id\")\n);"
+      },
+      "expected": {
+        "validation": "accepted",
+        "downloadAllowed": true
+      }
+    },
+    {
+      "scenarioId": "export.sql.mysql.success",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Valid synthetic UUID PK table."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie",
+          "x-mappr-render-fingerprint": "580183241500307856042f94b40f6e5c1cd38108b27f346a6b8128f6333d16a0",
+          "x-mappr-current-revision": "1",
+          "x-mappr-artifact-generation": "40000000-0000-4000-8000-000000000001"
+        },
+        "body": "CREATE TABLE `PRIVATE_SENTINEL_orders` (\n  `id` char(36) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;"
+      },
+      "expected": {
+        "validation": "accepted",
+        "downloadAllowed": true
+      }
+    },
+    {
+      "scenarioId": "export.sql.sqlite.success",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Valid synthetic UUID PK table."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=sqlite",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie",
+          "x-mappr-render-fingerprint": "914ab9d0bf3c59389163cc5a6b35429d57643ad3e4d65eb236beaa24c1a7ad1a",
+          "x-mappr-current-revision": "1",
+          "x-mappr-artifact-generation": "40000000-0000-4000-8000-000000000001"
+        },
+        "body": "CREATE TABLE \"PRIVATE_SENTINEL_orders\" (\n  \"id\" text NOT NULL,\n  CONSTRAINT \"mappr_pk_925e274a00370ea460e26cef\" PRIMARY KEY (\"id\")\n);"
+      },
+      "expected": {
+        "validation": "accepted",
+        "downloadAllowed": true
+      }
+    },
+    {
+      "scenarioId": "export.mongo.success",
+      "artifactMode": "document_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Valid synthetic collection."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/document-schema/script",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie",
+          "x-mappr-render-fingerprint": "8944fc307f3173c23ff574fdd41371a776c9277fee899954d52f97577f050fda",
+          "x-mappr-current-revision": "1",
+          "x-mappr-artifact-generation": "40000000-0000-4000-8000-000000000002"
+        },
+        "body": "db.createCollection(\"PRIVATE_SENTINEL_records\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"label\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});"
+      },
+      "expected": {
+        "validation": "accepted",
+        "downloadAllowed": true
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.shape",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure invalid_schema; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_schema",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "invalid_schema",
+                "path": [
+                  "tables"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.unknown_logical_type",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure invalid_schema; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_schema",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "invalid_schema",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  0,
+                  "type"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.missing_required_flag",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure invalid_schema; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_schema",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "invalid_schema",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  0,
+                  "primaryKey"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.invalid_name",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure invalid_identifier; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_identifier",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "invalid_identifier",
+                "path": [
+                  "tables",
+                  0,
+                  "tableName"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.duplicate_names",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure duplicate_identifier; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "duplicate_identifier",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "duplicate_identifier",
+                "path": [
+                  "tables",
+                  1,
+                  "tableName"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.dangling_reference",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure invalid_reference; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_reference",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "invalid_reference",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  1,
+                  "references"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.composite_target",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure unsupported_composite_reference; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "unsupported_composite_reference",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "unsupported_composite_reference",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  0,
+                  "references"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.unsupported_full_key",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure unsupported_key_type; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "unsupported_key_type",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "unsupported_key_type",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  0,
+                  "references"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.empty_enum",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure invalid_enum; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_enum",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "invalid_enum",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  0,
+                  "enumValues"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.duplicate_enum",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure invalid_enum; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_enum",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "invalid_enum",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  0,
+                  "enumValues",
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.actual.unsafe_Unicode",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual renderer failure unrepresentable_literal; no injected error."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "unrepresentable_literal",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "postgres",
+            "issues": [
+              {
+                "code": "unrepresentable_literal",
+                "path": [
+                  "tables",
+                  0,
+                  "columns",
+                  0,
+                  "enumValues",
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.invalid_schema",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_schema",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "invalid_schema",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.invalid_identifier",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_identifier",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "invalid_identifier",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.duplicate_identifier",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "duplicate_identifier",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "duplicate_identifier",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.invalid_reference",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_reference",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "invalid_reference",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.unsupported_composite_reference",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "unsupported_composite_reference",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "unsupported_composite_reference",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.unsupported_key_type",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "unsupported_key_type",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "unsupported_key_type",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.key_limit_exceeded",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "key_limit_exceeded",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "key_limit_exceeded",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.invalid_enum",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_enum",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "invalid_enum",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.unrepresentable_literal",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "unrepresentable_literal",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "unrepresentable_literal",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.sql.typed.constraint_name_exhausted",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Synthetic trusted typed boundary error. Not evidence that this renderer currently produces this reason or that native capacity was exceeded."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=mysql",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "constraint_name_exhausted",
+          "details": {
+            "artifactType": "relational_schema",
+            "dialect": "mysql",
+            "issues": [
+              {
+                "code": "constraint_name_exhausted",
+                "path": []
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.mongo.actual.invalid_identifier",
+      "artifactMode": "document_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual Mongo renderer failure."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/document-schema/script",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_identifier",
+          "details": {
+            "artifactType": "document_schema",
+            "dialect": null,
+            "issues": [
+              {
+                "code": "invalid_identifier",
+                "path": [
+                  "collections",
+                  0,
+                  "collectionName"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.mongo.actual.duplicate_identifier",
+      "artifactMode": "document_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual Mongo renderer failure."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/document-schema/script",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "duplicate_identifier",
+          "details": {
+            "artifactType": "document_schema",
+            "dialect": null,
+            "issues": [
+              {
+                "code": "duplicate_identifier",
+                "path": [
+                  "collections",
+                  0,
+                  "fields",
+                  1,
+                  "name"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.mongo.actual.invalid_reference",
+      "artifactMode": "document_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual Mongo renderer failure."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/document-schema/script",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_reference",
+          "details": {
+            "artifactType": "document_schema",
+            "dialect": null,
+            "issues": [
+              {
+                "code": "invalid_reference",
+                "path": [
+                  "collections",
+                  0,
+                  "fields",
+                  0,
+                  "relation"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.mongo.actual.invalid_enum",
+      "artifactMode": "document_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Actual Mongo renderer failure."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/document-schema/script",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "message": "The saved schema cannot be exported faithfully.",
+          "reason": "invalid_enum",
+          "details": {
+            "artifactType": "document_schema",
+            "dialect": null,
+            "issues": [
+              {
+                "code": "invalid_enum",
+                "path": [
+                  "collections",
+                  0,
+                  "fields",
+                  0,
+                  "enumValues"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.internal.unexpected",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Injected unexpected/untrusted internal failure must remain sanitized 500."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "internal_error"
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.internal.unknown_reason",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Injected unexpected/untrusted internal failure must remain sanitized 500."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "internal_error"
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.internal.malformed_path",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Injected unexpected/untrusted internal failure must remain sanitized 500."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "internal_error"
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.internal.duck_typed",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "Injected unexpected/untrusted internal failure must remain sanitized 500."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "internal_error"
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.s5.source_changed",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "S5 safety failure precedes rendering."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_stale",
+          "sourceRevision": 1,
+          "currentRevision": 1,
+          "generationId": "40000000-0000-4000-8000-000000000001",
+          "sourceFingerprint": "different",
+          "generatorVersion": "relational_schema:s5a-1",
+          "publishedAt": "2026-11-17T10:00:00.000Z",
+          "freshness": {
+            "status": "stale",
+            "reason": "source_changed"
+          },
+          "isCurrent": false,
+          "inspectionOnly": true,
+          "inspectionUrl": "/maps/10000000-0000-4000-8000-000000000001/relational-schema?freshness=tracked&includeStale=true"
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.s5.payload_changed",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "S5 safety failure precedes rendering."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_stale",
+          "sourceRevision": 1,
+          "currentRevision": 1,
+          "generationId": "40000000-0000-4000-8000-000000000001",
+          "sourceFingerprint": "c428dab33cc2891dc3df629d0119c7722fb9e9af4e3046e980bf3ab8839e0120",
+          "generatorVersion": "relational_schema:s5a-1",
+          "publishedAt": "2026-11-17T10:00:00.000Z",
+          "freshness": {
+            "status": "stale",
+            "reason": "payload_changed"
+          },
+          "isCurrent": false,
+          "inspectionOnly": true,
+          "inspectionUrl": "/maps/10000000-0000-4000-8000-000000000001/relational-schema?freshness=tracked&includeStale=true"
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    },
+    {
+      "scenarioId": "export.s5.provenance_unknown",
+      "artifactMode": "relational_schema",
+      "sequence": {
+        "reset": true,
+        "syntheticSetup": "S5 safety failure precedes rendering."
+      },
+      "request": {
+        "method": "GET",
+        "path": "/maps/10000000-0000-4000-8000-000000000001/relational-schema/sql?dialect=postgres",
+        "headers": {}
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "vary": "Cookie"
+        },
+        "body": {
+          "error": "artifact_stale",
+          "sourceRevision": null,
+          "currentRevision": 1,
+          "generationId": "40000000-0000-4000-8000-000000000001",
+          "sourceFingerprint": null,
+          "generatorVersion": null,
+          "publishedAt": null,
+          "freshness": {
+            "status": "stale",
+            "reason": "provenance_unknown"
+          },
+          "isCurrent": false,
+          "inspectionOnly": true,
+          "inspectionUrl": "/maps/10000000-0000-4000-8000-000000000001/relational-schema?freshness=tracked&includeStale=true"
+        }
+      },
+      "expected": {
+        "validation": "rejected",
+        "downloadAllowed": false
+      }
+    }
+  ],
+  "frontendNegativeInputs": [
+    {
+      "scenarioId": "unknown_reason",
+      "evidence": "Synthetic frontend robustness input; NOT emitted by backend.",
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "reason": "unknown"
+        }
+      },
+      "expected": {
+        "message": "The saved schema cannot be exported faithfully.",
+        "downloadAllowed": false,
+        "cachePromotionAllowed": false,
+        "automaticRegenerationAllowed": false
+      }
+    },
+    {
+      "scenarioId": "null_body",
+      "evidence": "Synthetic frontend robustness input; NOT emitted by backend.",
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      },
+      "expected": {
+        "message": "The saved schema cannot be exported faithfully.",
+        "downloadAllowed": false,
+        "cachePromotionAllowed": false,
+        "automaticRegenerationAllowed": false
+      }
+    },
+    {
+      "scenarioId": "array_body",
+      "evidence": "Synthetic frontend robustness input; NOT emitted by backend.",
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": []
+      },
+      "expected": {
+        "message": "The saved schema cannot be exported faithfully.",
+        "downloadAllowed": false,
+        "cachePromotionAllowed": false,
+        "automaticRegenerationAllowed": false
+      }
+    },
+    {
+      "scenarioId": "non_json",
+      "evidence": "Synthetic frontend robustness input; NOT emitted by backend.",
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "body": "<html>failure</html>"
+      },
+      "expected": {
+        "message": "The saved schema cannot be exported faithfully.",
+        "downloadAllowed": false,
+        "cachePromotionAllowed": false,
+        "automaticRegenerationAllowed": false
+      }
+    },
+    {
+      "scenarioId": "malicious_message",
+      "evidence": "Synthetic frontend robustness input; NOT emitted by backend.",
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": "artifact_not_exportable",
+          "reason": "invalid_enum",
+          "message": "UNTRUSTED_SENTINEL"
+        }
+      },
+      "expected": {
+        "message": "The saved schema cannot be exported faithfully.",
+        "downloadAllowed": false,
+        "cachePromotionAllowed": false,
+        "automaticRegenerationAllowed": false
+      }
+    }
+  ]
+}

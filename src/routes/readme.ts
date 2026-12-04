@@ -144,23 +144,24 @@ router.post('/maps/:id/readme', async (req, res) => {
   const { id } = req.params;
   const anonId = req.anonId;
 
-  const rateLimitCheck = dailyAdmissionEnabled() ? { allowed: true as const } : await checkRateLimits(anonId);
-  if (!rateLimitCheck.allowed) {
-    if (rateLimitCheck.reason === 'global_limit') {
-      return res.status(503).json({
-        error: 'capacity_exceeded',
-        message: 'Mappr has hit its daily generation capacity. Please try again later.',
-      });
-    }
-    return res.status(429).json({
-      error: 'daily_limit_exceeded',
-      message: "You've used your free generations for today. Come back tomorrow, or upgrade for more.",
-    });
-  }
-
   let attempt: DailyAttempt | undefined;
   try {
+    // Owner/revision/protection checks precede even the legacy quota precheck.
     const source = await captureArtifactSource(String(id).toLowerCase(), anonId, 'readme');
+    const rateLimitCheck = dailyAdmissionEnabled() ? { allowed: true as const } : await checkRateLimits(anonId);
+    if (!rateLimitCheck.allowed) {
+      if (rateLimitCheck.reason === 'global_limit') {
+        return res.status(503).json({
+          error: 'capacity_exceeded',
+          message: 'Mappr has hit its daily generation capacity. Please try again later.',
+        });
+      }
+      return res.status(429).json({
+        error: 'daily_limit_exceeded',
+        message: "You've used your free generations for today. Come back tomorrow, or upgrade for more.",
+      });
+    }
+
     attempt = await reserveDailyAttempt({ actorId: anonId, mapId: source.mapId, operation: source.kind, id: source.generationId });
     const version = source.revision;
     const generated = await generateReadme(source.system);

@@ -1,0 +1,214 @@
+{
+  "fixtureVersion": 2,
+  "mysqlReference": {
+    "version": "mysql-8.4.0",
+    "sourceUrl": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.0/strings/ctype-utf8.cc",
+    "sourceSha256": "0804d0c588d2615b4ac451d32fb772d3726950327da460405310cd85c364d2f6",
+    "dataSha256": "bbbeadc0b0e689c578d51c62caba5d4dad39ebd75751cef6a3f971720bd5ca9a",
+    "lowerEntries": 696,
+    "filenameEntries": 1510,
+    "actualDataSha256": "bbbeadc0b0e689c578d51c62caba5d4dad39ebd75751cef6a3f971720bd5ca9a"
+  },
+  "transferInstructions": "Transfer the listed files retaining their relative paths and license/provenance. Exact-byte hashes refer to this workspace; normalized-LF hashes identify line-ending-only changes. Reference data digest is semantic and must match exactly.",
+  "nativeEvidence": false,
+  "files": [
+    {
+      "path": "MAPPR_DB_SCHEMA_RECONCILED_CONTRACT.md",
+      "bytes": 64032,
+      "sha256": "6d38f011ac02e208b8d0bb859e436482955eb2af0420a3b246dc92d477b80c21",
+      "normalizedLfSha256": "6d38f011ac02e208b8d0bb859e436482955eb2af0420a3b246dc92d477b80c21"
+    },
+    {
+      "path": "FRONTEND_DB_SCHEMA_FINAL_POLICY_ACK.md",
+      "bytes": 31285,
+      "sha256": "af6c07d1ed1bbf433a5a0783292677f52bbe0d37411f99b252edd9ca7bc8af4a",
+      "normalizedLfSha256": "af6c07d1ed1bbf433a5a0783292677f52bbe0d37411f99b252edd9ca7bc8af4a"
+    },
+    {
+      "path": "BACKEND_DB_SCHEMA_R4_MONGO_EXPORT.md",
+      "bytes": 11071,
+      "sha256": "213fd01b4c08d293742f8916e62cc2cf962392d5d2ea6b57090bf693d6b39b68",
+      "normalizedLfSha256": "213fd01b4c08d293742f8916e62cc2cf962392d5d2ea6b57090bf693d6b39b68"
+    },
+    {
+      "path": "BACKEND_DB_SCHEMA_R5_EXPORT_BOUNDARY.md",
+      "bytes": 11862,
+      "sha256": "18e12a23ad3112e7f269e88ec306e876f3756507e7797dac327bb120c24dd26b",
+      "normalizedLfSha256": "18e12a23ad3112e7f269e88ec306e876f3756507e7797dac327bb120c24dd26b"
+    },
+    {
+      "path": "BACKEND_DB_SCHEMA_R7_EDIT_VALIDATION.md",
+      "bytes": 13218,
+      "sha256": "c039a64af879a92396a834e8504b97d22a63a7d4fd6755493d7ec8377c367a69",
+      "normalizedLfSha256": "c039a64af879a92396a834e8504b97d22a63a7d4fd6755493d7ec8377c367a69"
+    },
+    {
+      "path": "BACKEND_DB_SCHEMA_R8_ARTIFACT_PREVIEW.md",
+      "bytes": 16918,
+      "sha256": "5798d1099d500b3dc1fe768fcb0fc59a83669d42ab9195690bf86169d288de88",
+      "normalizedLfSha256": "5798d1099d500b3dc1fe768fcb0fc59a83669d42ab9195690bf86169d288de88"
+    },
+    {
+      "path": "BACKEND_DB_SCHEMA_R9_ARTIFACT_COMMIT.md",
+      "bytes": 14533,
+      "sha256": "54be08791944ae9969ca2bb6f8864094183132bcb17304e84fe24e1b8d98365d",
+      "normalizedLfSha256": "54be08791944ae9969ca2bb6f8864094183132bcb17304e84fe24e1b8d98365d"
+    },
+    {
+      "path": "BACKEND_DB_SCHEMA_R10_MIXED_HISTORY.md",
+      "bytes": 13200,
+      "sha256": "8e472788122676fb108d53984961cf527a8ba3b516d141b2044e8e124b887255",
+      "normalizedLfSha256": "8e472788122676fb108d53984961cf527a8ba3b516d141b2044e8e124b887255"
+    },
+    {
+      "path": "src/services/reference/mysql-8.4.0-identifiers.ts",
+      "bytes": 80288,
+      "sha256": "ff531ab0f3fcd60812140ae190159f652f76b1b5b641cbfdb6d70af32d477ea1",
+      "normalizedLfSha256": "ff531ab0f3fcd60812140ae190159f652f76b1b5b641cbfdb6d70af32d477ea1"
+    },
+    {
+      "path": "scripts/extract-mysql-identifier-reference.mjs",
+      "bytes": 4411,
+      "sha256": "7eb0759ba9661baced82978c2ad85a12a8eba56915dc058a6c33e9346bd960f0",
+      "normalizedLfSha256": "7eb0759ba9661baced82978c2ad85a12a8eba56915dc058a6c33e9346bd960f0"
+    },
+    {
+      "path": "src/services/relationalNames.ts",
+      "bytes": 8051,
+      "sha256": "4764f44e8689b0ee9b47d4c7f2ae3af5065f50ee5bda0e9357e748c2676562b9",
+      "normalizedLfSha256": "4764f44e8689b0ee9b47d4c7f2ae3af5065f50ee5bda0e9357e748c2676562b9"
+    },
+    {
+      "path": "src/services/documentRender.ts",
+      "bytes": 9296,
+      "sha256": "318428abd46a21fc11b7ed070bb9bb41e9ebddcc42ed0fcb5337e5f12bbd57c1",
+      "normalizedLfSha256": "ace6f05e53370d98b5c15fcf75d56c55c7a8edbc12542ce2b4b2df32224d824a"
+    },
+    {
+      "path": "src/schema/documentSchema.ts",
+      "bytes": 4060,
+      "sha256": "4c04fc6095e34b4155246985e7d493a61a382af0f6323bd2622be51fa994c950",
+      "normalizedLfSha256": "5591970cf1efe55d1c1bfc41dcd5f4dc6469f970e9d803284c6a599135592cb1"
+    },
+    {
+      "path": "src/schema/relationalSchema.ts",
+      "bytes": 3678,
+      "sha256": "4758a95dba1afdee7a48b1c78c0e070fc2bae0e3c28e8733d7571a50c161fd21",
+      "normalizedLfSha256": "b813b809dada5341c9b70ba59919630ea31eeb07d315faa4f49a4144436d5202"
+    },
+    {
+      "path": "src/services/relationalRender.ts",
+      "bytes": 13370,
+      "sha256": "28dfdfe86434ab1bf3171fcae82860b5c171ac054f511c78bd2fa55d4c86c3d9",
+      "normalizedLfSha256": "5e0aa904e244c3f6cf0f9204afae911d3ac2e3dd8c7a64d1241db992d0a38baa"
+    },
+    {
+      "path": "src/services/relationalEnums.ts",
+      "bytes": 2936,
+      "sha256": "5540e5b04d9fbe9c636f4fb2ca248adcabb2a2bb27c9f711935af792a5cd1ed0",
+      "normalizedLfSha256": "5540e5b04d9fbe9c636f4fb2ca248adcabb2a2bb27c9f711935af792a5cd1ed0"
+    },
+    {
+      "path": "src/services/changes/dbSchema.ts",
+      "bytes": 29194,
+      "sha256": "912d7eb518689ff5dae96ac6fcf0febf1e314bde3e23a2be18b33d53e0947e98",
+      "normalizedLfSha256": "912d7eb518689ff5dae96ac6fcf0febf1e314bde3e23a2be18b33d53e0947e98"
+    },
+    {
+      "path": "src/services/schemaJson.ts",
+      "bytes": 3074,
+      "sha256": "6e943c7ff912fbf2b96d0f0171ff3f31be7f160e71e831287326ade2aa24ec72",
+      "normalizedLfSha256": "6e943c7ff912fbf2b96d0f0171ff3f31be7f160e71e831287326ade2aa24ec72"
+    },
+    {
+      "path": "src/services/changes/dbSchemaCommit.ts",
+      "bytes": 10345,
+      "sha256": "ee7aa618b037daf9150291c08ad47c9e46e3991a0ab5a77454ffd04392453c78",
+      "normalizedLfSha256": "ee7aa618b037daf9150291c08ad47c9e46e3991a0ab5a77454ffd04392453c78"
+    },
+    {
+      "path": "src/services/changes/artifacts.ts",
+      "bytes": 4979,
+      "sha256": "d451d58b373d727dfddf908927e11b5906c93197373844044fb990a059cdaf4c",
+      "normalizedLfSha256": "d451d58b373d727dfddf908927e11b5906c93197373844044fb990a059cdaf4c"
+    },
+    {
+      "path": "src/services/changes/engine.ts",
+      "bytes": 40695,
+      "sha256": "b08ea63ebc0fbf7c85de0a9c38f1a5dfd53605d7fefe9fdaf0d57f049c42b412",
+      "normalizedLfSha256": "b08ea63ebc0fbf7c85de0a9c38f1a5dfd53605d7fefe9fdaf0d57f049c42b412"
+    },
+    {
+      "path": "src/middleware/artifactReads.ts",
+      "bytes": 8089,
+      "sha256": "0e51a9f4444ad5c9de0ea71d16555646e87649426512a370c9e725516b48b42a",
+      "normalizedLfSha256": "0e51a9f4444ad5c9de0ea71d16555646e87649426512a370c9e725516b48b42a"
+    },
+    {
+      "path": "src/services/schemaHistory.ts",
+      "bytes": 6310,
+      "sha256": "7187b5839e5c91fe13a8f44a09600055ec0b85f9e7c3ac62dc7157ff51d6f3d8",
+      "normalizedLfSha256": "7187b5839e5c91fe13a8f44a09600055ec0b85f9e7c3ac62dc7157ff51d6f3d8"
+    },
+    {
+      "path": "src/services/artifacts/schemaExport.ts",
+      "bytes": 5269,
+      "sha256": "ffddf60f4bd649422ad3ee647751746f1ac5ccda0e7bdc70cdf3a85b9f00c95b",
+      "normalizedLfSha256": "ffddf60f4bd649422ad3ee647751746f1ac5ccda0e7bdc70cdf3a85b9f00c95b"
+    },
+    {
+      "path": "tests/artifacts/document-render.test.mjs",
+      "bytes": 15595,
+      "sha256": "eee8c648396caaac566604de047190c3fd6d81b80315de8c701b074b01d0b3d7",
+      "normalizedLfSha256": "eee8c648396caaac566604de047190c3fd6d81b80315de8c701b074b01d0b3d7"
+    },
+    {
+      "path": "tests/artifacts/relational-names.test.mjs",
+      "bytes": 12863,
+      "sha256": "78a8d2d6bf61705637938afb26eaec37eef042dc412baac8caa88b8d8fe1ba7c",
+      "normalizedLfSha256": "78a8d2d6bf61705637938afb26eaec37eef042dc412baac8caa88b8d8fe1ba7c"
+    },
+    {
+      "path": "tests/artifacts/relational-relationships.test.mjs",
+      "bytes": 12711,
+      "sha256": "265bc2d5cb3fe3317a86385d0c9867e2f80a51a903b5599e3375432a9a8552ac",
+      "normalizedLfSha256": "265bc2d5cb3fe3317a86385d0c9867e2f80a51a903b5599e3375432a9a8552ac"
+    },
+    {
+      "path": "tests/artifacts/relational-enums.test.mjs",
+      "bytes": 11969,
+      "sha256": "5a4d4917e357240a675e569388f60d5653ebb76dabd922b9c31097a513b79a3f",
+      "normalizedLfSha256": "5a4d4917e357240a675e569388f60d5653ebb76dabd922b9c31097a513b79a3f"
+    },
+    {
+      "path": "tests/fixtures/relational-r1.json",
+      "bytes": 1712,
+      "sha256": "49509a0ccdafac81fc9b73a70ce62241040d16f0bfe60413967141df44c70a99",
+      "normalizedLfSha256": "49509a0ccdafac81fc9b73a70ce62241040d16f0bfe60413967141df44c70a99"
+    },
+    {
+      "path": "tests/fixtures/relational-r2.json",
+      "bytes": 1998,
+      "sha256": "51a16bb27e608e4f6be189480323296dcf72b505b02fc3360628f630e6e393c0",
+      "normalizedLfSha256": "51a16bb27e608e4f6be189480323296dcf72b505b02fc3360628f630e6e393c0"
+    },
+    {
+      "path": "tests/fixtures/relational-r3.json",
+      "bytes": 1017,
+      "sha256": "a5e87cdfcc9b34c64ea72d2b3a1c9590062387a952b84862044f579e74d49d00",
+      "normalizedLfSha256": "a5e87cdfcc9b34c64ea72d2b3a1c9590062387a952b84862044f579e74d49d00"
+    },
+    {
+      "path": "tests/fixtures/document-r4.json",
+      "bytes": 1597,
+      "sha256": "aa3093ee869984ec1c918892cc8e2ec7cf0fc28144bf2f3e8e38b93b2491545d",
+      "normalizedLfSha256": "aa3093ee869984ec1c918892cc8e2ec7cf0fc28144bf2f3e8e38b93b2491545d"
+    },
+    {
+      "path": "tests/fixtures/db-schema-r7.json",
+      "bytes": 1069,
+      "sha256": "5911ff0fc96a493ac72b29c21fba50dc2abb9e8a98666d7f5aaee7334a93436e",
+      "normalizedLfSha256": "5911ff0fc96a493ac72b29c21fba50dc2abb9e8a98666d7f5aaee7334a93436e"
+    }
+  ]
+}

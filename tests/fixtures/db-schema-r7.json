@@ -1,0 +1,17 @@
+{
+  "system": {
+    "meta":{"productName":"R7 fixture","oneLineSummary":"Keep"},"product":{"summary":"Keep","concepts":[]},
+    "users":[],"features":[],"techStack":[],"architecture":{"nodes":[],"edges":[]},
+    "dataModel":{"entities":[
+      {"id":"USER","name":"User","fields":[]},{"id":"PROJECT","name":"Project","fields":[]},
+      {"id":"users_projects","name":"Unrelated canonical spelling","fields":[]},
+      {"id":"new","name":"New","fields":[]},{"id":"other","name":"Other","fields":[]},
+      {"id":"user","name":"Document user","fields":[]},{"id":"team","name":"Document team","fields":[]},
+      {"id":"audit","name":"Audit","fields":[]}
+    ],"relations":[],"extension":{"ordered":[3,1]}},
+    "designSystem":{"colors":[],"typography":[],"spacing":[],"components":[]},"developmentPlan":[],
+    "extension":{"__proto__":{"keep":true}}
+  },
+  "metadata":{"__proto__":{"ordinary":true},"constructor":{"keep":[3,1]},"rawArray":[2,1]},
+  "keyBytes":{"uuid":144,"string":1020,"enum":1020,"integer":4,"bigint":8,"decimal":6,"boolean":1,"datetime":5,"date":3}
+}

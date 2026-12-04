@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { readmeMarkerSql } from '../services/readmeHistoryEvidence.js';
 import { dailyAdmissionEnabled, reserveDailyAttempt, recordSuccessfulGeneration, cleanupDailyAttempt, dailyRouteError, type DailyAttempt } from '../services/dailyAdmission.js';
 import { z } from 'zod';
 import { pool } from '../db/pool.js';
@@ -174,7 +175,9 @@ router.get('/maps/:id/versions', async (req, res) => {
 
   try {
     const { rows } = await pool.query(
-      `SELECT version, summary, created_at FROM map_versions WHERE map_id = $1 ORDER BY version DESC`,
+      `/* history:versions */ SELECT v.version,CASE WHEN ${readmeMarkerSql()} THEN 'README documentation updated' ELSE v.summary END AS summary,v.created_at
+       FROM public.map_versions v LEFT JOIN public.map_change_proposals p ON p.id=v.proposal_id AND p.map_id=v.map_id
+       WHERE v.map_id=$1 ORDER BY v.version DESC`,
       [id]
     );
 
@@ -186,7 +189,7 @@ router.get('/maps/:id/versions', async (req, res) => {
       }))
     );
   } catch (err) {
-    console.error(err);
+    console.error('Stored version history could not be read');
     return res.status(500).json({ error: 'internal_error' });
   }
 });

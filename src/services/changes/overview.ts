@@ -12,6 +12,13 @@ import { TECH_STACK_CHANGE_POLICY, TECH_STACK_SQL, techStackCandidate, techStack
   assertTechStackContext, validateTechStackBase, validateSavedTechStack } from './techStack.js';
 import { DATABASE_CHANGE_POLICY, DATABASE_SQL, databaseCandidate, databaseStorageValue,
   assertDatabaseContext, validateDatabaseBase, validateSavedDatabase } from './database.js';
+import { DESIGN_SYSTEM_CHANGE_POLICY, DESIGN_SYSTEM_SQL, designSystemCandidate, designSystemStorageValue,
+  assertDesignSystemContext, validateDesignSystemBase, validateSavedDesignSystem } from './designSystem.js';
+import { DEVELOPMENT_PLAN_ACTIVE_VIEW, DEVELOPMENT_PLAN_CHANGE_POLICY, DEVELOPMENT_PLAN_SQL, developmentPlanCandidate,
+  developmentPlanStorageValue, assertDevelopmentPlanContext, validateDevelopmentPlanBase, validateSavedDevelopmentPlan } from './developmentPlan.js';
+import { API_CONTRACT_ACTIVE_VIEW, API_CONTRACT_CHANGE_POLICY, assertApiContractContext, apiContractCandidate } from './apiContract.js';
+import { RELATIONAL_SCHEMA_CHANGE_POLICY, DOCUMENT_SCHEMA_CHANGE_POLICY, assertRelationalSchemaContext, assertDocumentSchemaContext,
+  relationalSchemaCandidate, documentSchemaCandidate } from './dbSchema.js';
 
 export const CHANGE_POLICY = Object.freeze({ contract: 1, operations: 1, prompt: 1, artifacts: 's5a-provenance-v1' });
 export const fingerprint = (text: string) => createHash('sha256').update(text).digest('hex');
@@ -73,12 +80,67 @@ const handlers = {
       { code: 'database_model_only', message: 'Only the canonical dataModel changes. Generated relational/document schemas require freshness review; no physical database migration runs. Review architecture, tech stack, features and development plan for consistency.', sections: ['architecture','techStack','features','developmentPlan'] },
       changeWarnings[1],
     ] },
+  'design-system': { policy: DESIGN_SYSTEM_CHANGE_POLICY, candidate: designSystemCandidate, validateBase: validateDesignSystemBase,
+    revalidate: validateSavedDesignSystem, expression: DESIGN_SYSTEM_SQL, storageValue: designSystemStorageValue,
+    affectedSections: ['designSystem'], warnings: [
+      { code: 'design_system_only', message: 'Only canonical designSystem data changes. Review token/component descriptions and related product views for consistency; stored strings are not applied to a frontend theme automatically.', sections: ['product','features','developmentPlan'] },
+      changeWarnings[1],
+    ] },
+  [DEVELOPMENT_PLAN_ACTIVE_VIEW]: { policy: DEVELOPMENT_PLAN_CHANGE_POLICY, candidate: developmentPlanCandidate, validateBase: validateDevelopmentPlanBase,
+    revalidate: validateSavedDevelopmentPlan, expression: DEVELOPMENT_PLAN_SQL, storageValue: developmentPlanStorageValue,
+    affectedSections: ['developmentPlan'], warnings: [
+      { code: 'development_plan_only', message: 'Only developmentPlan changes. Review phase/task before-and-after data and feature coverage. Dependency checks cover scheduled feature links, not proof that work is complete.', sections: ['features','developmentPlan'] },
+      { code: 'plan_tasks_without_ids', message: 'Tasks have no canonical IDs. Edited or moved tasks appear as removed/added; only unchanged task content within the same phase retains unknown extensions.', sections: ['developmentPlan'] },
+      changeWarnings[1],
+    ] },
 } as const;
 export function resolveChangeHandler(context: PreviewRequest['context']) {
   if (!PreviewRequestSchema.shape.context.safeParse(context).success) throw new ChangeError('unsupported_scope');
+  if (context.activeView === DEVELOPMENT_PLAN_ACTIVE_VIEW) { assertDevelopmentPlanContext(context); return handlers[DEVELOPMENT_PLAN_ACTIVE_VIEW]; }
+  if (context.activeView === 'design-system') { assertDesignSystemContext(context); return handlers['design-system']; }
   if (context.activeView === 'database') { assertDatabaseContext(context); return handlers.database; }
   if (context.activeView === 'tech-stack') { assertTechStackContext(context); return handlers['tech-stack']; }
   if (context.activeView === 'architecture') { assertArchitectureContext(context); return handlers.architecture; }
   assertOverviewContext(context);
   return handlers.overview;
+}
+
+// Artifact descriptor; the shared engine supplies its scoped commit path.
+const apiContractPreviewHandler = {
+  artifactType: 'api_contract' as const, policy: API_CONTRACT_CHANGE_POLICY,
+  validateBase: (_base: MapprSystem, context: PreviewRequest['context']) => assertApiContractContext(context),
+  candidate: (base: MapprSystem, output: unknown, _context: PreviewRequest['context'], artifact: unknown) => apiContractCandidate(base, artifact, output),
+  affectedSections: ['apiContract'], warnings: [
+    { code: 'api_contract_only', message: 'Only the saved API Contract is proposed to change. Canonical system data is preserved; no requests are executed and no other artifacts are regenerated.', sections: ['features','dataModel'] },
+    changeWarnings[1],
+  ],
+};
+export const schemaWarnings = (messages: string[]) => messages.map(message => ({ code: 'schema_edit_review', message, sections: ['dataModel'] }));
+const relationalSchemaPreviewHandler = {
+  artifactType: 'relational_schema' as const, policy: RELATIONAL_SCHEMA_CHANGE_POLICY,
+  validateBase: (_base: MapprSystem, context: PreviewRequest['context']) => assertRelationalSchemaContext(context),
+  candidate: (base: MapprSystem, output: unknown, context: PreviewRequest['context'], artifact: unknown) => {
+    const result = relationalSchemaCandidate(base, artifact, output, context);
+    return { ...result, warnings: schemaWarnings(result.warnings) };
+  },
+  affectedSections: ['relationalSchema'], warnings: [
+    { code: 'relational_schema_only', message: 'Only the saved relational schema is proposed to change. Canonical dataModel is preserved; no SQL executes and no artifacts regenerate.', sections: ['dataModel'] }, changeWarnings[1],
+  ],
+};
+const documentSchemaPreviewHandler = {
+  artifactType: 'document_schema' as const, policy: DOCUMENT_SCHEMA_CHANGE_POLICY,
+  validateBase: (_base: MapprSystem, context: PreviewRequest['context']) => assertDocumentSchemaContext(context),
+  candidate: (base: MapprSystem, output: unknown, context: PreviewRequest['context'], artifact: unknown) => {
+    const result = documentSchemaCandidate(base, artifact, output, context);
+    return { ...result, warnings: schemaWarnings(result.warnings) };
+  },
+  affectedSections: ['documentSchema'], warnings: [
+    { code: 'document_schema_only', message: 'Only the saved document schema is proposed to change. Canonical dataModel is preserved; no MongoDB script executes and no artifacts regenerate.', sections: ['dataModel'] }, changeWarnings[1],
+  ],
+};
+export function resolvePreviewHandler(context: PreviewRequest['context']) {
+  if (context?.activeView === API_CONTRACT_ACTIVE_VIEW) { assertApiContractContext(context); return apiContractPreviewHandler; }
+  if (context?.activeView === 'relational_schema') { assertRelationalSchemaContext(context); return relationalSchemaPreviewHandler; }
+  if (context?.activeView === 'document_schema') { assertDocumentSchemaContext(context); return documentSchemaPreviewHandler; }
+  return resolveChangeHandler(context);
 }

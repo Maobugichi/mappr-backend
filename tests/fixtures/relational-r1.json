@@ -1,0 +1,38 @@
+{
+  "caseVectors": [
+    {"left":"É","right":"é","collides":true},
+    {"left":"K","right":"K","collides":true},
+    {"left":"e","right":"é","collides":false},
+    {"left":"ß","right":"ss","collides":false},
+    {"left":"é","right":"é","collides":false},
+    {"left":"İ","right":"i","collides":true},
+    {"left":"用户","right":"用户","collides":true}
+  ],
+  "filenameVectors": [
+    {"name":"À","encoded":"@0G"},
+    {"name":"à","encoded":"@0g"},
+    {"name":"×","encoded":"@00d7"},
+    {"name":"⒰","encoded":"@24b0"},
+    {"name":"Ⓐ","encoded":"@@A"},
+    {"name":"ⓐ","encoded":"@@a"},
+    {"name":"Ａ","encoded":"@A@"},
+    {"name":"CON","encoded":"CON@@@"},
+    {"name":"nul","encoded":"nul@@@"},
+    {"name":"COM9","encoded":"COM9@@@"},
+    {"name":"CLOCK$","encoded":"CLOCK@0024"},
+    {"name":"a.b","encoded":"a@002eb"}
+  ],
+  "tables": [
+    {"entityId":"USER","tableName":"users","columns":[
+      {"name":"id","type":"uuid","nullable":false,"primaryKey":true,"references":null,"enumValues":null},
+      {"name":"status","type":"enum","nullable":false,"primaryKey":false,"references":null,"enumValues":["active","it's pending"]}
+    ]},
+    {"entityId":"PROJECT","tableName":"projects","columns":[
+      {"name":"id","type":"uuid","nullable":false,"primaryKey":true,"references":null,"enumValues":null}
+    ]},
+    {"entityId":"users_projects","tableName":"users_projects","columns":[
+      {"name":"user_id","type":"uuid","nullable":false,"primaryKey":true,"references":{"table":"users","column":"id"},"enumValues":null},
+      {"name":"project_id","type":"uuid","nullable":false,"primaryKey":true,"references":{"table":"projects","column":"id"},"enumValues":null}
+    ]}
+  ]
+}

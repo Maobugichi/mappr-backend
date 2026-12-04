@@ -2,13 +2,14 @@ import type { RequestHandler, Response } from 'express';
 import { isUuid } from './anonSession.js';
 import { CanonicalMapNotFoundError, RevisionNotReadyError } from '../services/canonicalRevision.js';
 import { ArtifactError, resolveArtifact, withArtifactSnapshot } from '../services/artifacts/provenance.js';
-import { ARTIFACTS, artifactTypes, digest, serializeArtifact, type ArtifactType } from '../services/artifacts/registry.js';
-import { renderRelationalSchema, RELATIONAL_DIALECTS, type RelationalDialect } from '../services/relationalRender.js';
-import { renderDocumentSchema } from '../services/documentRender.js';
+import { ARTIFACTS, artifactTypes, digest, rendererVersion, serializeArtifact, type ArtifactType } from '../services/artifacts/registry.js';
+import { RELATIONAL_DIALECTS, type RelationalDialect } from '../services/relationalRender.js';
+import { renderSchemaExport, SchemaExportError } from '../services/artifacts/schemaExport.js';
 import { renderAdrs } from '../services/adrRender.js';
 import { renderEnvVars } from '../services/envVarsRender.js';
 import { renderReadme } from '../services/readmeRender.js';
 import { renderDeployment } from '../services/deploymentRender.js';
+import { exactSchemaRecord } from '../services/schemaJson.js';
 
 export const ARTIFACT_EXPORTS: Partial<Record<ArtifactType, string>> = {
   relational_schema: 'sql', document_schema: 'script', adrs: 'markdown', env_vars: 'file', readme: 'markdown', deployment: 'markdown',
@@ -65,7 +66,8 @@ export const artifactReadMiddleware: RequestHandler = async (req, res, next) => 
       if ((exporting || mode === 'tracked') && !inspection && metadata.status !== 'fresh') throw new ArtifactError(409, 'artifact_stale', {
         ...trackedMetadata(metadata), inspectionUrl: `/maps/${mapId}/${ARTIFACTS[kind].route}?freshness=tracked&includeStale=true`,
       });
-      if (!exporting) return { json: { ...serializeArtifact(kind, row.record), ...trackedMetadata(metadata),
+      if (!exporting) return { json: { ...serializeArtifact(kind,
+        kind === 'relational_schema' || kind === 'document_schema' ? exactSchemaRecord(row) : row.record), ...trackedMetadata(metadata),
         readMode: mode === 'tracked' ? 'tracked' : 'legacy' }, metadata };
       const record = serializeArtifact(kind, row.record), dependencies: Record<string, unknown> = {}, omitted: string[] = [];
       const optional = async (type: ArtifactType) => {
@@ -76,9 +78,9 @@ export const artifactReadMiddleware: RequestHandler = async (req, res, next) => 
       };
       let text: string;
       switch (kind) {
-        case 'relational_schema': text = renderRelationalSchema(record.tables, req.query.dialect as RelationalDialect); break;
-        case 'document_schema': text = renderDocumentSchema(record.collections); break;
-        case 'adrs': text = renderAdrs(record.adrs, context.system.meta.productName); break;
+        case 'relational_schema': text = renderSchemaExport(kind, record.tables, req.query.dialect as RelationalDialect); break;
+        case 'document_schema': text = renderSchemaExport(kind, record.collections, null); break;
+        case 'adrs': text = renderAdrs(record.adrs, context.system.meta.productName, context.system); break;
         case 'env_vars': text = renderEnvVars(record.vars, context.system); break;
         case 'readme': {
           const api = await optional('api_contract'), relational = await optional('relational_schema'), document = await optional('document_schema'), adrs = await optional('adrs');
@@ -94,12 +96,15 @@ export const artifactReadMiddleware: RequestHandler = async (req, res, next) => 
       }
       if (omitted.length) text += `\n\n> Optional generated artifacts omitted because no verified current output exists: ${omitted.join(', ')}.\n`;
       return { text, metadata, renderFingerprint: digest(JSON.stringify({ generationId: metadata.generationId, revision: context.revision,
-        dependencies, dialect: req.query.dialect ?? null, renderer: 's5a-1' })) };
+        dependencies, dialect: req.query.dialect ?? null, renderer: rendererVersion(kind) })) };
     });
     res.set('X-Mappr-Current-Revision', String(response.metadata.currentRevision));
     if (response.metadata.generationId) res.set('X-Mappr-Artifact-Generation', response.metadata.generationId);
     if ('json' in response) { res.json(response.json); return; }
     res.set('X-Mappr-Render-Fingerprint', response.renderFingerprint);
     res.type(suffix === 'markdown' ? 'text/markdown' : 'text/plain').send(response.text);
-  } catch (error) { if (!artifactRouteError(res, error)) res.status(500).json({ error: 'internal_error' }); }
+  } catch (error) {
+    if (error instanceof SchemaExportError) { res.status(422).json(error.body); return; }
+    if (!artifactRouteError(res, error)) res.status(500).json({ error: 'internal_error' });
+  }
 };

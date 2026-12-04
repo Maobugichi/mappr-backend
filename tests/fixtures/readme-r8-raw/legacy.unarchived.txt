@@ -1,0 +1,1 @@
+{"contractVersion":1,"mapId":"10000000-0000-4000-8000-000000000001","artifactType":"readme","currentRevision":1,"selectedGenerationId":null,"readMode":"history","inspectionOnly":true,"protection":{"required":false,"firstReviewedRevision":null,"reviewHeadGenerationId":null},"generations":[],"pagination":{"limit":20,"nextCursor":null}}

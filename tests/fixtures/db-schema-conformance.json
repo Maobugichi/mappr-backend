@@ -1,0 +1,5675 @@
+{
+  "fixtureVersion": 1,
+  "evidence": "Actual pure backend validator/renderer outputs. No native SQL/Mongo execution; not HTTP captures.",
+  "profiles": {
+    "postgres": "UTF-8 PostgreSQL 17",
+    "mysql": "MySQL 8.4 InnoDB DYNAMIC/16KiB, Linux case-sensitive filesystem, lower_case_table_names=0, utf8mb4_0900_bin",
+    "sqlite": "SQLite UTF-8; FK enforcement is a consumer connection setting",
+    "mongo": "MongoDB 8.0/FCV8.0 unsharded, mongosh2.3+, 1–63-byte ordinary user database name; namespace<=255 bytes"
+  },
+  "cases": [
+    {
+      "scenarioId": "sql.case.0",
+      "artifactMode": "relational_schema",
+      "input": {
+        "left": "É",
+        "right": "é",
+        "collides": true
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "leftKey": "é",
+          "rightKey": "é",
+          "collides": true
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.case.1",
+      "artifactMode": "relational_schema",
+      "input": {
+        "left": "K",
+        "right": "K",
+        "collides": true
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "leftKey": "k",
+          "rightKey": "k",
+          "collides": true
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.case.2",
+      "artifactMode": "relational_schema",
+      "input": {
+        "left": "e",
+        "right": "é",
+        "collides": false
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "leftKey": "e",
+          "rightKey": "é",
+          "collides": false
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.case.3",
+      "artifactMode": "relational_schema",
+      "input": {
+        "left": "ß",
+        "right": "ss",
+        "collides": false
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "leftKey": "ß",
+          "rightKey": "ss",
+          "collides": false
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.case.4",
+      "artifactMode": "relational_schema",
+      "input": {
+        "left": "é",
+        "right": "é",
+        "collides": false
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "leftKey": "é",
+          "rightKey": "é",
+          "collides": false
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.case.5",
+      "artifactMode": "relational_schema",
+      "input": {
+        "left": "İ",
+        "right": "i",
+        "collides": true
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "leftKey": "i",
+          "rightKey": "i",
+          "collides": true
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.case.6",
+      "artifactMode": "relational_schema",
+      "input": {
+        "left": "用户",
+        "right": "用户",
+        "collides": true
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "leftKey": "用户",
+          "rightKey": "用户",
+          "collides": true
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.filename.7",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "À"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "@0G"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.8",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "à"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "@0g"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.9",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "×"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "@00d7"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.10",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "⒰"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "@24b0"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.11",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "Ⓐ"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "@@A"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.12",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "ⓐ"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "@@a"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.13",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "Ａ"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "@A@"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.14",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "CON"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CON@@@"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.15",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "nul"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "nul@@@"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.16",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "COM9"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "COM9@@@"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.17",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "CLOCK$"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CLOCK@0024"
+      }
+    },
+    {
+      "scenarioId": "sql.filename.18",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "a.b"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "a@002eb"
+      }
+    },
+    {
+      "scenarioId": "sql.name.19",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "select",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "postgres": "\"select\"",
+          "mysql": "`select`",
+          "sqlite": "\"select\""
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.name.20",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "a.b",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "postgres": "\"a.b\"",
+          "mysql": "`a.b`",
+          "sqlite": "\"a.b\""
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.name.21",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "a\"b",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "postgres": "\"a\"\"b\"",
+          "mysql": "`a\"b`",
+          "sqlite": "\"a\"\"b\""
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.name.22",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "a`b",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "postgres": "\"a`b\"",
+          "mysql": "`a``b`",
+          "sqlite": "\"a`b\""
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.name.23",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "x; DROP TABLE y;--",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "postgres": "\"x; DROP TABLE y;--\"",
+          "mysql": "`x; DROP TABLE y;--`",
+          "sqlite": "\"x; DROP TABLE y;--\""
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.name.24",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "éééééééééééééééééééééééééééééééa",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "postgres": "\"éééééééééééééééééééééééééééééééa\"",
+          "mysql": "`éééééééééééééééééééééééééééééééa`",
+          "sqlite": "\"éééééééééééééééééééééééééééééééa\""
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.name.25",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "éééééééééééééééééééééééééééééééé",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": []
+      }
+    },
+    {
+      "scenarioId": "sql.name.26",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "😀",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": []
+      }
+    },
+    {
+      "scenarioId": "sql.name.27",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "a ",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": []
+      }
+    },
+    {
+      "scenarioId": "sql.name.28",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "sqlite_internal",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": []
+      }
+    },
+    {
+      "scenarioId": "sql.name.29",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "??????????????????????????????????????????????????a",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "postgres": "\"??????????????????????????????????????????????????a\"",
+          "mysql": "`??????????????????????????????????????????????????a`",
+          "sqlite": "\"??????????????????????????????????????????????????a\""
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.name.30",
+      "artifactMode": "relational_schema",
+      "input": {
+        "name": "??????????????????????????????????????????????????ab",
+        "scope": "table"
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": []
+      }
+    },
+    {
+      "scenarioId": "sql.constraint.standard",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tuples": [
+          [
+            "pk",
+            "users",
+            [
+              "id"
+            ]
+          ],
+          [
+            "fk",
+            "users",
+            "project_id",
+            "projects",
+            "id"
+          ],
+          [
+            "ck_enum",
+            "users",
+            "status",
+            [
+              "Paid",
+              "paid"
+            ]
+          ],
+          [
+            "pk",
+            "projects",
+            [
+              "id"
+            ]
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "[\"ck_enum\",\"users\",\"status\",[\"Paid\",\"paid\"]]": "mappr_ck_e59acd5978a7fea3e724de4f",
+          "[\"fk\",\"users\",\"project_id\",\"projects\",\"id\"]": "mappr_fk_c318f7c8e0fba1bede92536f",
+          "[\"pk\",\"projects\",[\"id\"]]": "mappr_pk_99a3fc09dd5c6cc96a263951",
+          "[\"pk\",\"users\",[\"id\"]]": "mappr_pk_65c69999465afc3434d34311"
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.constraint.forced_collision",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tuples": [
+          [
+            "pk",
+            "users",
+            [
+              "id"
+            ]
+          ],
+          [
+            "fk",
+            "users",
+            "project_id",
+            "projects",
+            "id"
+          ],
+          [
+            "ck_enum",
+            "users",
+            "status",
+            [
+              "Paid",
+              "paid"
+            ]
+          ],
+          [
+            "pk",
+            "projects",
+            [
+              "id"
+            ]
+          ]
+        ],
+        "reserved": "mappr_pk_aaaaaaaaaaaaaaaaaaaaaaaa",
+        "syntheticDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "[\"ck_enum\",\"users\",\"status\",[\"Paid\",\"paid\"]]": "mappr_ck_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "[\"fk\",\"users\",\"project_id\",\"projects\",\"id\"]": "mappr_fk_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "[\"pk\",\"projects\",[\"id\"]]": "mappr_pk_aaaaaaaaaaaaaaaaaaaaaaaa_1",
+          "[\"pk\",\"users\",[\"id\"]]": "mappr_pk_aaaaaaaaaaaaaaaaaaaaaaaa_2"
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.generated_join.postgres",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "USER",
+            "tableName": "users",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "status",
+                "type": "enum",
+                "nullable": false,
+                "primaryKey": false,
+                "references": null,
+                "enumValues": [
+                  "active",
+                  "it's pending"
+                ]
+              }
+            ]
+          },
+          {
+            "entityId": "PROJECT",
+            "tableName": "projects",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "users_projects",
+            "tableName": "users_projects",
+            "columns": [
+              {
+                "name": "user_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": {
+                  "table": "users",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "project_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": {
+                  "table": "projects",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "dialect": "postgres"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE \"projects\" (\n  \"id\" uuid NOT NULL,\n  CONSTRAINT \"mappr_pk_99a3fc09dd5c6cc96a263951\" PRIMARY KEY (\"id\")\n);\n\nCREATE TABLE \"users\" (\n  \"id\" uuid NOT NULL,\n  \"status\" varchar(255) NOT NULL CONSTRAINT \"mappr_ck_2e4cc1ea4c2c889af3bd0155\" CHECK (pg_catalog.convert_to(\"status\",'UTF8') IN (pg_catalog.decode('616374697665','hex'), pg_catalog.decode('697427732070656e64696e67','hex'))),\n  CONSTRAINT \"mappr_pk_65c69999465afc3434d34311\" PRIMARY KEY (\"id\")\n);\n\nCREATE TABLE \"users_projects\" (\n  \"user_id\" uuid NOT NULL,\n  \"project_id\" uuid NOT NULL,\n  CONSTRAINT \"mappr_pk_f28670d7bb03e9c2db3db5d5\" PRIMARY KEY (\"user_id\", \"project_id\"),\n  CONSTRAINT \"mappr_fk_ebd68ea1e97045e2667f1775\" FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\"),\n  CONSTRAINT \"mappr_fk_31b277ebdc29924b43b5fe2e\" FOREIGN KEY (\"project_id\") REFERENCES \"projects\" (\"id\")\n);"
+      }
+    },
+    {
+      "scenarioId": "sql.generated_join.mysql",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "USER",
+            "tableName": "users",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "status",
+                "type": "enum",
+                "nullable": false,
+                "primaryKey": false,
+                "references": null,
+                "enumValues": [
+                  "active",
+                  "it's pending"
+                ]
+              }
+            ]
+          },
+          {
+            "entityId": "PROJECT",
+            "tableName": "projects",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "users_projects",
+            "tableName": "users_projects",
+            "columns": [
+              {
+                "name": "user_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": {
+                  "table": "users",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "project_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": {
+                  "table": "projects",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "dialect": "mysql"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE `projects` (\n  `id` char(36) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;\n\nCREATE TABLE `users` (\n  `id` char(36) NOT NULL,\n  `status` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL CONSTRAINT `mappr_ck_2e4cc1ea4c2c889af3bd0155` CHECK (CAST(`status` AS BINARY) IN (X'616374697665', X'697427732070656e64696e67')),\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;\n\nCREATE TABLE `users_projects` (\n  `user_id` char(36) NOT NULL,\n  `project_id` char(36) NOT NULL,\n  PRIMARY KEY (`user_id`, `project_id`),\n  CONSTRAINT `mappr_fk_ebd68ea1e97045e2667f1775` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),\n  INDEX `mappr_ix_e359987b285ae88c0e73235b` (`project_id`),\n  CONSTRAINT `mappr_fk_31b277ebdc29924b43b5fe2e` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`)\n) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;"
+      }
+    },
+    {
+      "scenarioId": "sql.generated_join.sqlite",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "USER",
+            "tableName": "users",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "status",
+                "type": "enum",
+                "nullable": false,
+                "primaryKey": false,
+                "references": null,
+                "enumValues": [
+                  "active",
+                  "it's pending"
+                ]
+              }
+            ]
+          },
+          {
+            "entityId": "PROJECT",
+            "tableName": "projects",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "users_projects",
+            "tableName": "users_projects",
+            "columns": [
+              {
+                "name": "user_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": {
+                  "table": "users",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "project_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": {
+                  "table": "projects",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "dialect": "sqlite"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE \"projects\" (\n  \"id\" text NOT NULL,\n  CONSTRAINT \"mappr_pk_99a3fc09dd5c6cc96a263951\" PRIMARY KEY (\"id\")\n);\n\nCREATE TABLE \"users\" (\n  \"id\" text NOT NULL,\n  \"status\" text NOT NULL CONSTRAINT \"mappr_ck_2e4cc1ea4c2c889af3bd0155\" CHECK (CAST(\"status\" AS BLOB) IN (X'616374697665', X'697427732070656e64696e67')),\n  CONSTRAINT \"mappr_pk_65c69999465afc3434d34311\" PRIMARY KEY (\"id\")\n);\n\nCREATE TABLE \"users_projects\" (\n  \"user_id\" text NOT NULL,\n  \"project_id\" text NOT NULL,\n  CONSTRAINT \"mappr_pk_f28670d7bb03e9c2db3db5d5\" PRIMARY KEY (\"user_id\", \"project_id\"),\n  CONSTRAINT \"mappr_fk_ebd68ea1e97045e2667f1775\" FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\"),\n  CONSTRAINT \"mappr_fk_31b277ebdc29924b43b5fe2e\" FOREIGN KEY (\"project_id\") REFERENCES \"projects\" (\"id\")\n);"
+      }
+    },
+    {
+      "scenarioId": "sql.cycle.postgres",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "a",
+            "tableName": "a",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "b_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "b",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "b",
+            "tableName": "b",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "a_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "a",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "dialect": "postgres"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE \"a\" (\n  \"id\" uuid NOT NULL,\n  \"b_id\" uuid NOT NULL,\n  CONSTRAINT \"mappr_pk_113a3cd189c1db36f57190ff\" PRIMARY KEY (\"id\")\n);\n\nCREATE TABLE \"b\" (\n  \"id\" uuid NOT NULL,\n  \"a_id\" uuid NOT NULL,\n  CONSTRAINT \"mappr_pk_284521d1b18de30e2cde36d2\" PRIMARY KEY (\"id\")\n);\n\nALTER TABLE \"a\" ADD CONSTRAINT \"mappr_fk_00690bc147de1bb6af481ab9\" FOREIGN KEY (\"b_id\") REFERENCES \"b\" (\"id\");\n\nALTER TABLE \"b\" ADD CONSTRAINT \"mappr_fk_7f631f83d8fd6a4111c32f49\" FOREIGN KEY (\"a_id\") REFERENCES \"a\" (\"id\");"
+      }
+    },
+    {
+      "scenarioId": "sql.cycle.mysql",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "a",
+            "tableName": "a",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "b_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "b",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "b",
+            "tableName": "b",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "a_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "a",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "dialect": "mysql"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE `a` (\n  `id` char(36) NOT NULL,\n  `b_id` char(36) NOT NULL,\n  PRIMARY KEY (`id`),\n  INDEX `mappr_ix_77066430dbb562939b4f2998` (`b_id`)\n) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;\n\nCREATE TABLE `b` (\n  `id` char(36) NOT NULL,\n  `a_id` char(36) NOT NULL,\n  PRIMARY KEY (`id`),\n  INDEX `mappr_ix_26ad478f6d39983fb3305e04` (`a_id`)\n) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;\n\nALTER TABLE `a` ADD CONSTRAINT `mappr_fk_00690bc147de1bb6af481ab9` FOREIGN KEY (`b_id`) REFERENCES `b` (`id`);\n\nALTER TABLE `b` ADD CONSTRAINT `mappr_fk_7f631f83d8fd6a4111c32f49` FOREIGN KEY (`a_id`) REFERENCES `a` (`id`);"
+      }
+    },
+    {
+      "scenarioId": "sql.cycle.sqlite",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "a",
+            "tableName": "a",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "b_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "b",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "b",
+            "tableName": "b",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "a_id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "a",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "dialect": "sqlite"
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE \"a\" (\n  \"id\" text NOT NULL,\n  \"b_id\" text NOT NULL,\n  CONSTRAINT \"mappr_pk_113a3cd189c1db36f57190ff\" PRIMARY KEY (\"id\"),\n  CONSTRAINT \"mappr_fk_00690bc147de1bb6af481ab9\" FOREIGN KEY (\"b_id\") REFERENCES \"b\" (\"id\")\n);\n\nCREATE TABLE \"b\" (\n  \"id\" text NOT NULL,\n  \"a_id\" text NOT NULL,\n  CONSTRAINT \"mappr_pk_284521d1b18de30e2cde36d2\" PRIMARY KEY (\"id\"),\n  CONSTRAINT \"mappr_fk_7f631f83d8fd6a4111c32f49\" FOREIGN KEY (\"a_id\") REFERENCES \"a\" (\"id\")\n);"
+      }
+    },
+    {
+      "scenarioId": "sql.enum.postgres",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "labels",
+            "tableName": "labels",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "status",
+                "type": "enum",
+                "nullable": false,
+                "primaryKey": false,
+                "references": null,
+                "enumValues": [
+                  "",
+                  "Paid",
+                  "paid",
+                  "é",
+                  "é",
+                  "trail ",
+                  "a'b",
+                  "slash\\value",
+                  "line\nbreak",
+                  "tab\tvalue",
+                  "😀",
+                  "\u0001\u0007\u000b\f\u001b",
+                  "\r\n",
+                  "x",
+                  "x "
+                ]
+              }
+            ]
+          }
+        ],
+        "dialect": "postgres",
+        "utf8Labels": [
+          {
+            "value": "",
+            "hex": ""
+          },
+          {
+            "value": "Paid",
+            "hex": "50616964"
+          },
+          {
+            "value": "paid",
+            "hex": "70616964"
+          },
+          {
+            "value": "é",
+            "hex": "c3a9"
+          },
+          {
+            "value": "é",
+            "hex": "65cc81"
+          },
+          {
+            "value": "trail ",
+            "hex": "747261696c20"
+          },
+          {
+            "value": "a'b",
+            "hex": "612762"
+          },
+          {
+            "value": "slash\\value",
+            "hex": "736c6173685c76616c7565"
+          },
+          {
+            "value": "line\nbreak",
+            "hex": "6c696e650a627265616b"
+          },
+          {
+            "value": "tab\tvalue",
+            "hex": "7461620976616c7565"
+          },
+          {
+            "value": "😀",
+            "hex": "f09f9880"
+          },
+          {
+            "value": "\u0001\u0007\u000b\f\u001b",
+            "hex": "01070b0c1b7f"
+          },
+          {
+            "value": "\r\n",
+            "hex": "0d0a"
+          },
+          {
+            "value": "x",
+            "hex": "78"
+          },
+          {
+            "value": "x ",
+            "hex": "7820"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE \"labels\" (\n  \"id\" uuid NOT NULL,\n  \"status\" varchar(255) NOT NULL CONSTRAINT \"mappr_ck_8dfdc38550ae6c789894b285\" CHECK (pg_catalog.convert_to(\"status\",'UTF8') IN (pg_catalog.decode('','hex'), pg_catalog.decode('50616964','hex'), pg_catalog.decode('70616964','hex'), pg_catalog.decode('c3a9','hex'), pg_catalog.decode('65cc81','hex'), pg_catalog.decode('747261696c20','hex'), pg_catalog.decode('612762','hex'), pg_catalog.decode('736c6173685c76616c7565','hex'), pg_catalog.decode('6c696e650a627265616b','hex'), pg_catalog.decode('7461620976616c7565','hex'), pg_catalog.decode('f09f9880','hex'), pg_catalog.decode('01070b0c1b7f','hex'), pg_catalog.decode('0d0a','hex'), pg_catalog.decode('78','hex'), pg_catalog.decode('7820','hex'))),\n  CONSTRAINT \"mappr_pk_83e567ba38a8104d524e2585\" PRIMARY KEY (\"id\")\n);"
+      }
+    },
+    {
+      "scenarioId": "sql.enum.mysql",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "labels",
+            "tableName": "labels",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "status",
+                "type": "enum",
+                "nullable": false,
+                "primaryKey": false,
+                "references": null,
+                "enumValues": [
+                  "",
+                  "Paid",
+                  "paid",
+                  "é",
+                  "é",
+                  "trail ",
+                  "a'b",
+                  "slash\\value",
+                  "line\nbreak",
+                  "tab\tvalue",
+                  "😀",
+                  "\u0001\u0007\u000b\f\u001b",
+                  "\r\n",
+                  "x",
+                  "x "
+                ]
+              }
+            ]
+          }
+        ],
+        "dialect": "mysql",
+        "utf8Labels": [
+          {
+            "value": "",
+            "hex": ""
+          },
+          {
+            "value": "Paid",
+            "hex": "50616964"
+          },
+          {
+            "value": "paid",
+            "hex": "70616964"
+          },
+          {
+            "value": "é",
+            "hex": "c3a9"
+          },
+          {
+            "value": "é",
+            "hex": "65cc81"
+          },
+          {
+            "value": "trail ",
+            "hex": "747261696c20"
+          },
+          {
+            "value": "a'b",
+            "hex": "612762"
+          },
+          {
+            "value": "slash\\value",
+            "hex": "736c6173685c76616c7565"
+          },
+          {
+            "value": "line\nbreak",
+            "hex": "6c696e650a627265616b"
+          },
+          {
+            "value": "tab\tvalue",
+            "hex": "7461620976616c7565"
+          },
+          {
+            "value": "😀",
+            "hex": "f09f9880"
+          },
+          {
+            "value": "\u0001\u0007\u000b\f\u001b",
+            "hex": "01070b0c1b7f"
+          },
+          {
+            "value": "\r\n",
+            "hex": "0d0a"
+          },
+          {
+            "value": "x",
+            "hex": "78"
+          },
+          {
+            "value": "x ",
+            "hex": "7820"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE `labels` (\n  `id` char(36) NOT NULL,\n  `status` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL CONSTRAINT `mappr_ck_8dfdc38550ae6c789894b285` CHECK (CAST(`status` AS BINARY) IN (X'', X'50616964', X'70616964', X'c3a9', X'65cc81', X'747261696c20', X'612762', X'736c6173685c76616c7565', X'6c696e650a627265616b', X'7461620976616c7565', X'f09f9880', X'01070b0c1b7f', X'0d0a', X'78', X'7820')),\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;"
+      }
+    },
+    {
+      "scenarioId": "sql.enum.sqlite",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "labels",
+            "tableName": "labels",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "status",
+                "type": "enum",
+                "nullable": false,
+                "primaryKey": false,
+                "references": null,
+                "enumValues": [
+                  "",
+                  "Paid",
+                  "paid",
+                  "é",
+                  "é",
+                  "trail ",
+                  "a'b",
+                  "slash\\value",
+                  "line\nbreak",
+                  "tab\tvalue",
+                  "😀",
+                  "\u0001\u0007\u000b\f\u001b",
+                  "\r\n",
+                  "x",
+                  "x "
+                ]
+              }
+            ]
+          }
+        ],
+        "dialect": "sqlite",
+        "utf8Labels": [
+          {
+            "value": "",
+            "hex": ""
+          },
+          {
+            "value": "Paid",
+            "hex": "50616964"
+          },
+          {
+            "value": "paid",
+            "hex": "70616964"
+          },
+          {
+            "value": "é",
+            "hex": "c3a9"
+          },
+          {
+            "value": "é",
+            "hex": "65cc81"
+          },
+          {
+            "value": "trail ",
+            "hex": "747261696c20"
+          },
+          {
+            "value": "a'b",
+            "hex": "612762"
+          },
+          {
+            "value": "slash\\value",
+            "hex": "736c6173685c76616c7565"
+          },
+          {
+            "value": "line\nbreak",
+            "hex": "6c696e650a627265616b"
+          },
+          {
+            "value": "tab\tvalue",
+            "hex": "7461620976616c7565"
+          },
+          {
+            "value": "😀",
+            "hex": "f09f9880"
+          },
+          {
+            "value": "\u0001\u0007\u000b\f\u001b",
+            "hex": "01070b0c1b7f"
+          },
+          {
+            "value": "\r\n",
+            "hex": "0d0a"
+          },
+          {
+            "value": "x",
+            "hex": "78"
+          },
+          {
+            "value": "x ",
+            "hex": "7820"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": "CREATE TABLE \"labels\" (\n  \"id\" text NOT NULL,\n  \"status\" text NOT NULL CONSTRAINT \"mappr_ck_8dfdc38550ae6c789894b285\" CHECK (CAST(\"status\" AS BLOB) IN (X'', X'50616964', X'70616964', X'c3a9', X'65cc81', X'747261696c20', X'612762', X'736c6173685c76616c7565', X'6c696e650a627265616b', X'7461620976616c7565', X'f09f9880', X'01070b0c1b7f', X'0d0a', X'78', X'7820')),\n  CONSTRAINT \"mappr_pk_83e567ba38a8104d524e2585\" PRIMARY KEY (\"id\")\n);"
+      }
+    },
+    {
+      "scenarioId": "sql.key.3072_bytes",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "key_budget",
+            "tableName": "key_budget",
+            "columns": [
+              {
+                "name": "part_0",
+                "type": "string",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_1",
+                "type": "string",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_2",
+                "type": "string",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_3",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_4",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_5",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "declaredMySqlBytes": 3072
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "tables": [
+            {
+              "entityId": "key_budget",
+              "tableName": "key_budget",
+              "columns": [
+                {
+                  "name": "part_0",
+                  "type": "string",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_1",
+                  "type": "string",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_2",
+                  "type": "string",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_3",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_4",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_5",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.key.3073_bytes",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "key_budget",
+            "tableName": "key_budget",
+            "columns": [
+              {
+                "name": "part_0",
+                "type": "string",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_1",
+                "type": "string",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_2",
+                "type": "string",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_3",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_4",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_5",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_6",
+                "type": "boolean",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "declaredMySqlBytes": 3073
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_base_artifact",
+        "path": null
+      }
+    },
+    {
+      "scenarioId": "sql.key.16_parts",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "key_budget",
+            "tableName": "key_budget",
+            "columns": [
+              {
+                "name": "part_0",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_1",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_2",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_3",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_4",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_5",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_6",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_7",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_8",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_9",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_10",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_11",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_12",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_13",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_14",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_15",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "declaredMySqlBytes": 64
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "tables": [
+            {
+              "entityId": "key_budget",
+              "tableName": "key_budget",
+              "columns": [
+                {
+                  "name": "part_0",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_1",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_2",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_3",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_4",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_5",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_6",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_7",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_8",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_9",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_10",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_11",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_12",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_13",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_14",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_15",
+                  "type": "integer",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.key.17_parts",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "key_budget",
+            "tableName": "key_budget",
+            "columns": [
+              {
+                "name": "part_0",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_1",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_2",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_3",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_4",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_5",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_6",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_7",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_8",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_9",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_10",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_11",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_12",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_13",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_14",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_15",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_16",
+                "type": "integer",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "declaredMySqlBytes": 68
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_base_artifact",
+        "path": null
+      }
+    },
+    {
+      "scenarioId": "sql.key.composite_uuid",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "key_budget",
+            "tableName": "key_budget",
+            "columns": [
+              {
+                "name": "part_0",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "part_1",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          }
+        ],
+        "declaredMySqlBytes": 288
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "tables": [
+            {
+              "entityId": "key_budget",
+              "tableName": "key_budget",
+              "columns": [
+                {
+                  "name": "part_0",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "part_1",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.supporting_indexes.64",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "target",
+            "tableName": "target",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "child",
+            "tableName": "child",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "ref_0",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_1",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_2",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_3",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_4",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_5",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_6",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_7",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_8",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_9",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_10",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_11",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_12",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_13",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_14",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_15",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_16",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_17",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_18",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_19",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_20",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_21",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_22",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_23",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_24",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_25",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_26",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_27",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_28",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_29",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_30",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_31",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_32",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_33",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_34",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_35",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_36",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_37",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_38",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_39",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_40",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_41",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_42",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_43",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_44",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_45",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_46",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_47",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_48",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_49",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_50",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_51",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_52",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_53",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_54",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_55",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_56",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_57",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_58",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_59",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_60",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_61",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_62",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_63",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "tables": [
+            {
+              "entityId": "target",
+              "tableName": "target",
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                }
+              ]
+            },
+            {
+              "entityId": "child",
+              "tableName": "child",
+              "columns": [
+                {
+                  "name": "id",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": true,
+                  "references": null,
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_0",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_1",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_2",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_3",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_4",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_5",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_6",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_7",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_8",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_9",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_10",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_11",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_12",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_13",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_14",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_15",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_16",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_17",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_18",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_19",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_20",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_21",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_22",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_23",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_24",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_25",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_26",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_27",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_28",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_29",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_30",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_31",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_32",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_33",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_34",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_35",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_36",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_37",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_38",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_39",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_40",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_41",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_42",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_43",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_44",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_45",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_46",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_47",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_48",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_49",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_50",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_51",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_52",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_53",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_54",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_55",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_56",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_57",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_58",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_59",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_60",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_61",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_62",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                },
+                {
+                  "name": "ref_63",
+                  "type": "uuid",
+                  "nullable": false,
+                  "primaryKey": false,
+                  "references": {
+                    "table": "target",
+                    "column": "id"
+                  },
+                  "enumValues": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "sql.supporting_indexes.65",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "target",
+            "tableName": "target",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "child",
+            "tableName": "child",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "ref_0",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_1",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_2",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_3",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_4",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_5",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_6",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_7",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_8",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_9",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_10",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_11",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_12",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_13",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_14",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_15",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_16",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_17",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_18",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_19",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_20",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_21",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_22",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_23",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_24",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_25",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_26",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_27",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_28",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_29",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_30",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_31",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_32",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_33",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_34",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_35",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_36",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_37",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_38",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_39",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_40",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_41",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_42",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_43",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_44",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_45",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_46",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_47",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_48",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_49",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_50",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_51",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_52",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_53",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_54",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_55",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_56",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_57",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_58",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_59",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_60",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_61",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_62",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_63",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              },
+              {
+                "name": "ref_64",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "target",
+                  "column": "id"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_base_artifact",
+        "path": null
+      }
+    },
+    {
+      "scenarioId": "sql.unsupported_scalar_to_composite_target",
+      "artifactMode": "relational_schema",
+      "input": {
+        "tables": [
+          {
+            "entityId": "parent",
+            "tableName": "parent",
+            "columns": [
+              {
+                "name": "a",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "b",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              }
+            ]
+          },
+          {
+            "entityId": "child",
+            "tableName": "child",
+            "columns": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": true,
+                "references": null,
+                "enumValues": null
+              },
+              {
+                "name": "ref",
+                "type": "uuid",
+                "nullable": false,
+                "primaryKey": false,
+                "references": {
+                  "table": "parent",
+                  "column": "a"
+                },
+                "enumValues": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_base_artifact",
+        "path": null
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.50",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": []
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": null,
+          "validator": {
+            "bsonType": "object",
+            "properties": {}
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.51",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": []
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": null,
+          "validator": {
+            "bsonType": "object",
+            "properties": {}
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.52",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": []
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": null,
+          "validator": {
+            "bsonType": "object",
+            "properties": {}
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.53",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": []
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": null,
+          "validator": {
+            "bsonType": "object",
+            "properties": {}
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.54",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "id",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.55",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "objectId",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "id",
+          "validator": {
+            "bsonType": "object",
+            "required": [
+              "_id"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"_id\\\"],\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.56",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "id",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.57",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "objectId",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "id",
+          "validator": {
+            "bsonType": "object",
+            "required": [
+              "_id"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"_id\\\"],\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.58",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.59",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "required": [
+              "_id"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"_id\\\"],\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.60",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.61",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "required": [
+              "_id"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"_id\\\"],\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.62",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "id": {
+                "bsonType": "string"
+              },
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"id\\\":{\\\"bsonType\\\":\\\"string\\\"},\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.63",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "required": [
+              "id",
+              "_id"
+            ],
+            "properties": {
+              "id": {
+                "bsonType": "string"
+              },
+              "_id": {
+                "bsonType": "objectId"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"id\\\",\\\"_id\\\"],\\\"properties\\\":{\\\"id\\\":{\\\"bsonType\\\":\\\"string\\\"},\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.64",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "id": {
+                "bsonType": "string"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"},\\\"id\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.identity.65",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "effectiveIdentity": "_id",
+          "validator": {
+            "bsonType": "object",
+            "required": [
+              "_id",
+              "id"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "id": {
+                "bsonType": "string"
+              }
+            }
+          },
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"_id\\\",\\\"id\\\"],\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"},\\\"id\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});"
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.special_properties_refs_embeds",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "extension": {
+              "__proto__": {
+                "keep": [
+                  2,
+                  1
+                ]
+              },
+              "constructor": "raw metadata"
+            },
+            "fields": [
+              {
+                "name": "__proto__",
+                "type": "object",
+                "required": true,
+                "enumValues": null,
+                "relation": null,
+                "extra": {
+                  "__proto__": {
+                    "literal": true
+                  }
+                }
+              },
+              {
+                "name": "constructor",
+                "type": "integer",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "prototype",
+                "type": "enum",
+                "required": true,
+                "enumValues": [
+                  "",
+                  "__proto__",
+                  "constructor"
+                ],
+                "relation": null
+              },
+              {
+                "name": "hasOwnProperty",
+                "type": "boolean",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "cost$usd",
+                "type": "decimal",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "enumValues": null,
+                "relation": null,
+                "extra": {
+                  "order": [
+                    3,
+                    1,
+                    2
+                  ]
+                }
+              },
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              },
+              {
+                "name": "members",
+                "type": "array",
+                "required": false,
+                "enumValues": null,
+                "relation": {
+                  "kind": "reference",
+                  "targetEntityId": "team"
+                }
+              },
+              {
+                "name": "embedded",
+                "type": "object",
+                "required": true,
+                "enumValues": null,
+                "relation": {
+                  "kind": "embed",
+                  "targetEntityId": "other"
+                }
+              }
+            ]
+          },
+          {
+            "entityId": "user",
+            "collectionName": "users",
+            "fields": [
+              {
+                "name": "id",
+                "type": "objectId",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          },
+          {
+            "entityId": "team",
+            "collectionName": "teams",
+            "fields": [
+              {
+                "name": "_id",
+                "type": "objectId",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"__proto__\\\",\\\"prototype\\\",\\\"cost$usd\\\",\\\"id\\\",\\\"embedded\\\"],\\\"properties\\\":{\\\"__proto__\\\":{\\\"bsonType\\\":\\\"object\\\"},\\\"constructor\\\":{\\\"bsonType\\\":\\\"int\\\"},\\\"prototype\\\":{\\\"bsonType\\\":\\\"string\\\",\\\"enum\\\":[\\\"\\\",\\\"__proto__\\\",\\\"constructor\\\"]},\\\"hasOwnProperty\\\":{\\\"bsonType\\\":\\\"bool\\\"},\\\"cost$usd\\\":{\\\"bsonType\\\":\\\"decimal\\\"},\\\"id\\\":{\\\"bsonType\\\":\\\"string\\\"},\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"},\\\"members\\\":{\\\"bsonType\\\":\\\"array\\\",\\\"description\\\":\\\"References team's _id (array of ObjectIds).\\\",\\\"items\\\":{\\\"bsonType\\\":\\\"objectId\\\"}},\\\"embedded\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"description\\\":\\\"Embeds other (single embedded document) — shape not enforced here.\\\"}}}}\")\n});\n\ndb.createCollection(\"users\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"_id\\\"],\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});\n\ndb.createCollection(\"teams\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"objectId\\\"}}}}\")\n});",
+          "validators": [
+            {
+              "bsonType": "object",
+              "required": [
+                "__proto__",
+                "prototype",
+                "cost$usd",
+                "id",
+                "embedded"
+              ],
+              "properties": {
+                "__proto__": {
+                  "bsonType": "object"
+                },
+                "constructor": {
+                  "bsonType": "int"
+                },
+                "prototype": {
+                  "bsonType": "string",
+                  "enum": [
+                    "",
+                    "__proto__",
+                    "constructor"
+                  ]
+                },
+                "hasOwnProperty": {
+                  "bsonType": "bool"
+                },
+                "cost$usd": {
+                  "bsonType": "decimal"
+                },
+                "id": {
+                  "bsonType": "string"
+                },
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "members": {
+                  "bsonType": "array",
+                  "description": "References team's _id (array of ObjectIds).",
+                  "items": {
+                    "bsonType": "objectId"
+                  }
+                },
+                "embedded": {
+                  "bsonType": "object",
+                  "description": "Embeds other (single embedded document) — shape not enforced here."
+                }
+              }
+            },
+            {
+              "bsonType": "object",
+              "required": [
+                "_id"
+              ],
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                }
+              }
+            },
+            {
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                }
+              }
+            }
+          ],
+          "editEligible": {
+            "collections": [
+              {
+                "entityId": "audit",
+                "collectionName": "audit.logs",
+                "extension": {
+                  "__proto__": {
+                    "keep": [
+                      2,
+                      1
+                    ]
+                  },
+                  "constructor": "raw metadata"
+                },
+                "fields": [
+                  {
+                    "name": "__proto__",
+                    "type": "object",
+                    "required": true,
+                    "enumValues": null,
+                    "relation": null,
+                    "extra": {
+                      "__proto__": {
+                        "literal": true
+                      }
+                    }
+                  },
+                  {
+                    "name": "constructor",
+                    "type": "integer",
+                    "required": false,
+                    "enumValues": null,
+                    "relation": null
+                  },
+                  {
+                    "name": "prototype",
+                    "type": "enum",
+                    "required": true,
+                    "enumValues": [
+                      "",
+                      "__proto__",
+                      "constructor"
+                    ],
+                    "relation": null
+                  },
+                  {
+                    "name": "hasOwnProperty",
+                    "type": "boolean",
+                    "required": false,
+                    "enumValues": null,
+                    "relation": null
+                  },
+                  {
+                    "name": "cost$usd",
+                    "type": "decimal",
+                    "required": true,
+                    "enumValues": null,
+                    "relation": null
+                  },
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "enumValues": null,
+                    "relation": null,
+                    "extra": {
+                      "order": [
+                        3,
+                        1,
+                        2
+                      ]
+                    }
+                  },
+                  {
+                    "name": "_id",
+                    "type": "objectId",
+                    "required": false,
+                    "enumValues": null,
+                    "relation": null
+                  },
+                  {
+                    "name": "members",
+                    "type": "array",
+                    "required": false,
+                    "enumValues": null,
+                    "relation": {
+                      "kind": "reference",
+                      "targetEntityId": "team"
+                    }
+                  },
+                  {
+                    "name": "embedded",
+                    "type": "object",
+                    "required": true,
+                    "enumValues": null,
+                    "relation": {
+                      "kind": "embed",
+                      "targetEntityId": "other"
+                    }
+                  }
+                ]
+              },
+              {
+                "entityId": "user",
+                "collectionName": "users",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "objectId",
+                    "required": true,
+                    "enumValues": null,
+                    "relation": null
+                  }
+                ]
+              },
+              {
+                "entityId": "team",
+                "collectionName": "teams",
+                "fields": [
+                  {
+                    "name": "_id",
+                    "type": "objectId",
+                    "required": false,
+                    "enumValues": null,
+                    "relation": null
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.collection_name.67",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "fields": []
+          }
+        ],
+        "namespaceBytes": 255
+      },
+      "expected": {
+        "accepted": true,
+        "result": "db.createCollection(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{}}}\")\n});"
+      }
+    },
+    {
+      "scenarioId": "mongo.collection_name.68",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "fields": []
+          }
+        ],
+        "namespaceBytes": 256
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": [
+          "collections",
+          0,
+          "collectionName"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mongo.collection_name.69",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀abc",
+            "fields": []
+          }
+        ],
+        "namespaceBytes": 255
+      },
+      "expected": {
+        "accepted": true,
+        "result": "db.createCollection(\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀abc\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{}}}\")\n});"
+      }
+    },
+    {
+      "scenarioId": "mongo.collection_name.70",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "normal.collection",
+            "fields": []
+          }
+        ],
+        "namespaceBytes": 81
+      },
+      "expected": {
+        "accepted": true,
+        "result": "db.createCollection(\"normal.collection\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{}}}\")\n});"
+      }
+    },
+    {
+      "scenarioId": "mongo.collection_name.71",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "bad$name",
+            "fields": []
+          }
+        ],
+        "namespaceBytes": 72
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": [
+          "collections",
+          0,
+          "collectionName"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mongo.collection_name.72",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "system.x",
+            "fields": []
+          }
+        ],
+        "namespaceBytes": 72
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": [
+          "collections",
+          0,
+          "collectionName"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.73",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "__proto__",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"__proto__\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "__proto__": {
+                "bsonType": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.74",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "constructor",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"constructor\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "constructor": {
+                "bsonType": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.75",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "prototype",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"prototype\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "prototype": {
+                "bsonType": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.76",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "hasOwnProperty",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"hasOwnProperty\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "hasOwnProperty": {
+                "bsonType": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.77",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "cost$usd",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"cost$usd\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "cost$usd": {
+                "bsonType": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.78",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "a.b",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": [
+          "collections",
+          0,
+          "fields",
+          0,
+          "name"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.79",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "$leading",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_identifier",
+        "path": [
+          "collections",
+          0,
+          "fields",
+          0,
+          "name"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mongo.field_name.80",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "名称",
+                "type": "string",
+                "required": false,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": {
+          "script": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"properties\\\":{\\\"名称\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});",
+          "validator": {
+            "bsonType": "object",
+            "properties": {
+              "名称": {
+                "bsonType": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenarioId": "mongo.legacy_custom_id_export",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "result": "db.createCollection(\"audit.logs\", {\n  validator: JSON.parse(\"{\\\"$jsonSchema\\\":{\\\"bsonType\\\":\\\"object\\\",\\\"required\\\":[\\\"_id\\\"],\\\"properties\\\":{\\\"_id\\\":{\\\"bsonType\\\":\\\"string\\\"}}}}\")\n});"
+      }
+    },
+    {
+      "scenarioId": "mongo.legacy_custom_id_edit",
+      "artifactMode": "document_schema",
+      "input": {
+        "collections": [
+          {
+            "entityId": "audit",
+            "collectionName": "audit.logs",
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "enumValues": null,
+                "relation": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "code": "invalid_base_artifact",
+        "path": null
+      }
+    }
+  ]
+}

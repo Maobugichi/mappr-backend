@@ -1,0 +1,54 @@
+{
+  "fixtureVersion": 1,
+  "stage": "README R6",
+  "nativeEvidence": false,
+  "evidence": "Exact source inventory for the bounded offline README Preview extension; the original DB Schema transfer manifest and response fixtures remain unchanged. Not an R8 HTTP fixture handoff.",
+  "transitions": [
+    {
+      "before": {
+        "path": "src/services/changes/engine.ts",
+        "bytes": 40695,
+        "sha256": "b08ea63ebc0fbf7c85de0a9c38f1a5dfd53605d7fefe9fdaf0d57f049c42b412",
+        "normalizedLfSha256": "b08ea63ebc0fbf7c85de0a9c38f1a5dfd53605d7fefe9fdaf0d57f049c42b412"
+      },
+      "after": {
+        "path": "src/services/changes/engine.ts",
+        "bytes": 42363,
+        "sha256": "edb11bcd5795298a5ae22494d8be7050987feeb2b9af834c2982bc30aae5463d",
+        "normalizedLfSha256": "edb11bcd5795298a5ae22494d8be7050987feeb2b9af834c2982bc30aae5463d"
+      }
+    }
+  ],
+  "implementation": [
+    {
+      "path": "src/services/changes/engine.ts",
+      "bytes": 42363,
+      "sha256": "edb11bcd5795298a5ae22494d8be7050987feeb2b9af834c2982bc30aae5463d",
+      "normalizedLfSha256": "edb11bcd5795298a5ae22494d8be7050987feeb2b9af834c2982bc30aae5463d"
+    },
+    {
+      "path": "src/services/changes/errors.ts",
+      "bytes": 4880,
+      "sha256": "cee920afeaa29d013ff59eb2e5e60c15f939b65c8f2d0c624e9bf4461e0bbed9",
+      "normalizedLfSha256": "cee920afeaa29d013ff59eb2e5e60c15f939b65c8f2d0c624e9bf4461e0bbed9"
+    },
+    {
+      "path": "src/services/changes/provider.ts",
+      "bytes": 17188,
+      "sha256": "08ebe08ac7d6962313ce9050e2f3e04af7a4c4af54f165043630aabda74cc656",
+      "normalizedLfSha256": "08ebe08ac7d6962313ce9050e2f3e04af7a4c4af54f165043630aabda74cc656"
+    },
+    {
+      "path": "src/services/changes/readmePreview.ts",
+      "bytes": 22085,
+      "sha256": "cb0ff315e95984c6c9dee010ae6126951a2d9845d1d7d2da07d92fe70553d736",
+      "normalizedLfSha256": "cb0ff315e95984c6c9dee010ae6126951a2d9845d1d7d2da07d92fe70553d736"
+    },
+    {
+      "path": "src/services/changes/readmePreviewPolicy.ts",
+      "bytes": 5305,
+      "sha256": "361e37fe0c58a5002955b28e72b83f04f9313c260d0908751adc82b6db255d2b",
+      "normalizedLfSha256": "361e37fe0c58a5002955b28e72b83f04f9313c260d0908751adc82b6db255d2b"
+    }
+  ]
+}

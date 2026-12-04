@@ -16,7 +16,9 @@ import apiContractRouter from './routes/apiContract.js';
 import relationalSchemaRouter from './routes/relationalSchema.js';
 import documentSchemaRouter from './routes/documentSchema.js';
 import adrRouter from './routes/adr.js';
+import adrHistoryRouter from './routes/adrHistory.js';
 import readmeRouter from './routes/readme.js';
+import readmeHistoryRouter from './routes/readmeHistory.js';
 import envVarsRouter from './routes/envVars.js';
 import deploymentRouter from './routes/deployment.js';
 import changesRouter, { changeResponseMetadata, changeErrorHandler } from './routes/changes.js';
@@ -55,7 +57,9 @@ export function createApp(options: { changesRouter?: express.Router } = {}) {
   app.use(relationalSchemaRouter);
   app.use(documentSchemaRouter);
   app.use(adrRouter);
+  app.use(adrHistoryRouter);
   app.use(readmeRouter);
+  app.use(readmeHistoryRouter);
   app.use(envVarsRouter);
   app.use(deploymentRouter);
 

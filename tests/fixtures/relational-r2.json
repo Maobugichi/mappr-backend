@@ -1,0 +1,35 @@
+{
+  "graphs": [
+    {"name":"two-table cycle","deferred":2,"tables":[
+      {"name":"a","enum":true,"refs":[{"name":"b_id","target":"b"}]},
+      {"name":"b","refs":[{"name":"a_id","target":"a"}]}
+    ]},
+    {"name":"three-table cycle with downstream child","deferred":3,"tables":[
+      {"name":"a","refs":[{"name":"b_id","target":"b"}]},
+      {"name":"b","refs":[{"name":"c_id","target":"c"}]},
+      {"name":"c","refs":[{"name":"a_id","target":"a"}]},
+      {"name":"child","refs":[{"name":"a_id","target":"a"}]}
+    ]},
+    {"name":"separate SCCs with one-way bridge, self-link, parent and child","deferred":4,"tables":[
+      {"name":"root","refs":[]},
+      {"name":"a","enum":true,"refs":[{"name":"b_id","target":"b"},{"name":"c_id","target":"c"},{"name":"parent_id","target":"a"},{"name":"root_id","target":"root"}]},
+      {"name":"b","refs":[{"name":"a_id","target":"a"}]},
+      {"name":"c","refs":[{"name":"d_id","target":"d"}]},
+      {"name":"d","refs":[{"name":"c_id","target":"c"}]},
+      {"name":"leaf","refs":[{"name":"a_id","target":"a"},{"name":"d_id","target":"d"}]}
+    ]},
+    {"name":"multiple FKs to the same cyclic target","deferred":3,"tables":[
+      {"name":"a","refs":[{"name":"b_one","target":"b"},{"name":"b_two","target":"b"}]},
+      {"name":"b","refs":[{"name":"a_id","target":"a"}]}
+    ]},
+    {"name":"acyclic multiple FKs and valid self-reference","deferred":0,"tables":[
+      {"name":"users","refs":[{"name":"parent_id","target":"users"}]},
+      {"name":"projects","refs":[]},
+      {"name":"child","refs":[{"name":"owner","target":"users"},{"name":"reviewer","target":"users"},{"name":"project","target":"projects"}]}
+    ]},
+    {"name":"quoted dotted newline names in cyclic relationships","deferred":2,"tables":[
+      {"name":"node.a\"`\nDROP TABLE x;--","key":"key.a\"`","refs":[{"name":"ref.b\"`","target":"node.b\"`"}]},
+      {"name":"node.b\"`","key":"key.b\"`","refs":[{"name":"ref.a\"`","target":"node.a\"`\nDROP TABLE x;--"}]}
+    ]}
+  ]
+}

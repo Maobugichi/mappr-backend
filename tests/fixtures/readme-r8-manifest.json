@@ -1,0 +1,679 @@
+{
+  "fixtureVersion": 1,
+  "stage": "README R8",
+  "nativeEvidence": false,
+  "producer": {
+    "node": "24.14.1",
+    "express": "5.2.1",
+    "sourceFile": "tests/changes/readme-history-cases.mjs",
+    "sourceSha256": "8eefaa159514e8f8f9819498dd9f38c3657f66f072cacbbca61aa90a9328848f"
+  },
+  "scenarioCount": 132,
+  "bundle": {
+    "path": "tests/fixtures/readme-r8-contract.json",
+    "bytes": 302649,
+    "sha256": "159f4b0f2a078fb6aba841312524949d6327788780c30142273e8c3f254d0b82"
+  },
+  "files": [
+    {
+      "path": "tests/fixtures/readme-r8-raw/A_B_A.detail.txt",
+      "bytes": 1356,
+      "sha256": "6b0b61c54362cd6bf90b909f66b25ae8b372c6e2e7be6af6f1659253814d77ba"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/A_B_A.list.txt",
+      "bytes": 836,
+      "sha256": "d57a125615d8ff402d4c8f8b8fe4651776a5a7a4903a60811dcd0b241114316e"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/all_views.owner.txt",
+      "bytes": 5799,
+      "sha256": "58615809f58a161f34ea22b0a0734232df3d2a936e1ca2abd49f2a946c5dc835"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/all_views.private_ops_public.txt",
+      "bytes": 2897,
+      "sha256": "184f78b5404221211a90b4c657e209c9349a912ca7af270cdefc6ac1d28c5eda"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/all_views.public.txt",
+      "bytes": 2897,
+      "sha256": "184f78b5404221211a90b4c657e209c9349a912ca7af270cdefc6ac1d28c5eda"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/all_views.versions.txt",
+      "bytes": 677,
+      "sha256": "0d04ec03f7ff4c9ab701266b7c249db2288533bb854e048f04db2d2525710dd6"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.document_time.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.known_step.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.map_mismatch.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.parent_foreign.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.parent_missing.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.payload_hash.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.recorded_time.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.source_hash.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.source_missing.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/archive.storage_version.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/boundary.corrupt.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/boundary.deleted.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/boundary.first.txt",
+      "bytes": 1025,
+      "sha256": "e878eac75d4bc7fac537b6534e390c14651ebe15ff02607a1113c7405b551052"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/boundary.limit_plus_one.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.detail_query.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.invalid_path.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.legacy_generator.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.legacy_source.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.max_limit.txt",
+      "bytes": 803,
+      "sha256": "331912d7e207ddfcdd811845036f9392d03aa82fde6b35214e68455bbb5b6f05"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.non_owner_map.txt",
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.parent_valid.txt",
+      "bytes": 1357,
+      "sha256": "e46e669de040f65eb139beeec9e81847bf9878ae21289cd370a4925cbe5311af"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.source_policy.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/conformance.unknown_origin.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/content.detail.txt",
+      "bytes": 2707,
+      "sha256": "2d01c763d68fd3a7c93316dab9d45de7e82281e1673d0fe61782b3d54ee923f4"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/content.list.txt",
+      "bytes": 1412,
+      "sha256": "d644cbdb0609c7b19e6855a1a1d2263b1cba6db394a9e70de6b2459083a75cd5"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/content.owner_adjacent.txt",
+      "bytes": 2989,
+      "sha256": "13a6a24dc3d5084f45c23de7355f132c2097641ad4214b5ac17ed9ce0b3106eb"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/content.public_adjacent.txt",
+      "bytes": 787,
+      "sha256": "8b64de099c938337fbf8a85916337c1db875fc70f707d3afd08f259666923473"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/content.versions.txt",
+      "bytes": 180,
+      "sha256": "64385c564b36445b5d80c67f6f139200d8cb49f9fdfef364dcd7f2a54ddfd5c6"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.changed_time.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.duplicate_keys.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.missing_boundary.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.padded_encoding.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.strict.bad_utf8.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.strict.escaped_key.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.strict.invalid_time.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.strict.invalid_uuid.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.strict.repeat_cursor.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.strict.version.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.unknown_key.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/cursor.wrong_map.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/empty.list.txt",
+      "bytes": 335,
+      "sha256": "9d14537e697e096f71288fe59ab4d56ac075ebd38d48e93a2c80395f1532a3d9"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/errors.nonowner_before_readiness.txt",
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/errors.revision.txt",
+      "bytes": 30,
+      "sha256": "df9a79f2db76e083aea9d0a5d8bced6d617c32dcd9bbdcac8d68039b5e9d9d17"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/errors.safety.txt",
+      "bytes": 37,
+      "sha256": "3cfed5c51472c306a5a9673a8464c7ca403aeb1c7efb19be0b51849f2314b2bc"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_delta.owner.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_delta.public.txt",
+      "bytes": 787,
+      "sha256": "59c50882a00c8b8b1d8fa1b0a190212efe3c39887d69cc1ca9d61be08af6023c"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_parent.owner.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_parent.public.txt",
+      "bytes": 787,
+      "sha256": "59c50882a00c8b8b1d8fa1b0a190212efe3c39887d69cc1ca9d61be08af6023c"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_receipt.owner.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_receipt.public.txt",
+      "bytes": 787,
+      "sha256": "59c50882a00c8b8b1d8fa1b0a190212efe3c39887d69cc1ca9d61be08af6023c"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_source_review.owner.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.bad_source_review.public.txt",
+      "bytes": 787,
+      "sha256": "59c50882a00c8b8b1d8fa1b0a190212efe3c39887d69cc1ca9d61be08af6023c"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.missing_event.owner.txt",
+      "bytes": 26,
+      "sha256": "b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/event.missing_event.public.txt",
+      "bytes": 787,
+      "sha256": "59c50882a00c8b8b1d8fa1b0a190212efe3c39887d69cc1ca9d61be08af6023c"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/fresh_older_source.detail.txt",
+      "bytes": 1356,
+      "sha256": "874c0989770bfa8807009200511c2f5da55ebd495b252e6ef44f90f2e9988408"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/fresh_older_source.list.txt",
+      "bytes": 836,
+      "sha256": "54b55176b82bf1a9bba633da262e8b4231efa516a1a86a575dcda7f290b74fa0"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/fresh_unselected.detail.txt",
+      "bytes": 1357,
+      "sha256": "43d1167b8cfce173742696fd65b6c2121a0655f4132477cccee76f9abd384ee8"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/fresh_unselected.list.txt",
+      "bytes": 1305,
+      "sha256": "57220c07e67eb8874ca6e9d801909c37fef21617e20d6f76a7f4a1820a9a8094"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/generated_empty.detail.txt",
+      "bytes": 1000,
+      "sha256": "0d3fa8cf2461ffe8611398fa029731acae8fd81d4f7600f50765db23258f466b"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/generated_empty.list.txt",
+      "bytes": 836,
+      "sha256": "48e761886dd4a1098f47e4f33c9c99d3ab64de6e9975e2ae36bc77ec3f3afc45"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/generated.detail.txt",
+      "bytes": 1356,
+      "sha256": "cb58c959d2f4481673cf72c4320f035574c27ac7993877a55aed45a6097e18f9"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/generated.detail.head.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/generated.list.txt",
+      "bytes": 836,
+      "sha256": "48e761886dd4a1098f47e4f33c9c99d3ab64de6e9975e2ae36bc77ec3f3afc45"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/generated.list.head.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/head.error.400.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/head.error.401.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/head.error.404.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/head.error.500.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/head.error.503.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/interval.full.txt",
+      "bytes": 3747,
+      "sha256": "9d410cb015e54e9a1f3c5f5bab321b5faa278d660ab53ba68cb547a0284e3d28"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/interval.only_second.txt",
+      "bytes": 3683,
+      "sha256": "cccf829d17b99e10fb919594f26b921c468bfb99cf2f4feca8709e61e3c41209"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/legacy_edit.detail.txt",
+      "bytes": 1265,
+      "sha256": "a218ccc8b69ef777b9274be3aab999d4252df17dac51b6aa48b9b4a5f94244da"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/legacy_edit.list.txt",
+      "bytes": 745,
+      "sha256": "dd183816b4fba31ac2d3d00e11fa428c8c5701982a50f2404f677829de2ce2d7"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/legacy.detail.txt",
+      "bytes": 1265,
+      "sha256": "a218ccc8b69ef777b9274be3aab999d4252df17dac51b6aa48b9b4a5f94244da"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/legacy.list.txt",
+      "bytes": 745,
+      "sha256": "dd183816b4fba31ac2d3d00e11fa428c8c5701982a50f2404f677829de2ce2d7"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/legacy.unarchived.txt",
+      "bytes": 335,
+      "sha256": "9d14537e697e096f71288fe59ab4d56ac075ebd38d48e93a2c80395f1532a3d9"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/missing_session.detail.txt",
+      "bytes": 28,
+      "sha256": "d8c636789b8d02326797fbc983d66a502c2892467cc45c5fa3b917f1ff61df5b"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/missing_session.list.txt",
+      "bytes": 28,
+      "sha256": "d8c636789b8d02326797fbc983d66a502c2892467cc45c5fa3b917f1ff61df5b"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/mixed.list.txt",
+      "bytes": 1964,
+      "sha256": "bbdc5cbdbc87a4be1af492634c776b49feb7c2e71f3c95b52fbdf1f068a842dc"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/mixed.older_fresh.txt",
+      "bytes": 2708,
+      "sha256": "b06451d69166869edbac831973970dabae39a050ac57d4cc33c3107bbcb46dd9"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/mixed.owner_wide.txt",
+      "bytes": 3688,
+      "sha256": "e3e6209fa90ece758951a6882633a4ad1aa17c3989a771cb83344f6c3d0592ae"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/mixed.reverse.txt",
+      "bytes": 845,
+      "sha256": "d20f78434cba9647f56ee539cd7e69009177d19c7ff4c349d2222e0fea143f73"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/old_generator.detail.txt",
+      "bytes": 1353,
+      "sha256": "778278e0b0bff7b63117da22ea48f5ac1d65677eb92e05d4409671704f5c6720"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/old_generator.list.txt",
+      "bytes": 833,
+      "sha256": "943688240607866722312067021a85015fd1806469dafd211e9914660837ba29"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/other_owner.detail.txt",
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/other_owner.list.txt",
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/pagination.first.txt",
+      "bytes": 1025,
+      "sha256": "e878eac75d4bc7fac537b6534e390c14651ebe15ff02607a1113c7405b551052"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/pagination.second.txt",
+      "bytes": 1025,
+      "sha256": "0b9550f1fa7db055449b0955076c6f611bd7e2a3c6230d42cfbe27af4f727901"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/pagination.third.txt",
+      "bytes": 835,
+      "sha256": "191ddcaaf16788baacce7f51bc351291ce700af96a4ee90ce26d50205172f9b4"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/probe.foreign_map.txt",
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/probe.missing.txt",
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/probe.wrong_kind.txt",
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protection.missing_head.txt",
+      "bytes": 37,
+      "sha256": "3cfed5c51472c306a5a9673a8464c7ca403aeb1c7efb19be0b51849f2314b2bc"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protection.orphan_proposal.txt",
+      "bytes": 37,
+      "sha256": "3cfed5c51472c306a5a9673a8464c7ca403aeb1c7efb19be0b51849f2314b2bc"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protection.receipt_mismatch.txt",
+      "bytes": 37,
+      "sha256": "3cfed5c51472c306a5a9673a8464c7ca403aeb1c7efb19be0b51849f2314b2bc"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protocol.content.apply.txt",
+      "bytes": 6686,
+      "sha256": "7beec0ca586692d60433fd83ca8e09735e64b9c5488e323844ff84c139d30048"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protocol.content.apply_replay.txt",
+      "bytes": 6686,
+      "sha256": "7beec0ca586692d60433fd83ca8e09735e64b9c5488e323844ff84c139d30048"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protocol.content.preview.txt",
+      "bytes": 4405,
+      "sha256": "c09de93940d74fef3827aa709aa955bd20e130f6a5f66312e969b8f950925409"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protocol.content.preview_replay.txt",
+      "bytes": 4405,
+      "sha256": "c09de93940d74fef3827aa709aa955bd20e130f6a5f66312e969b8f950925409"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protocol.reaffirm.preview.txt",
+      "bytes": 4069,
+      "sha256": "c9cbc3267d2cd9ecdd4fb020878aa85860bd46c473a9293ab3f5a03bb2c063e1"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protocol.reaffirm.reject.txt",
+      "bytes": 197,
+      "sha256": "19edecf9b335867547f75a0b8a5d61f96e1ff3de4ee2cdd00dd0e607789044a3"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/protocol.reaffirm.reject_replay.txt",
+      "bytes": 197,
+      "sha256": "19edecf9b335867547f75a0b8a5d61f96e1ff3de4ee2cdd00dd0e607789044a3"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.bad_cursor.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.empty.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.empty_cursor.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.max.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.padded.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.repeated.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.unknown.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/query.zero.txt",
+      "bytes": 27,
+      "sha256": "52977cef16ffb1e7392b602fc98ae422b15b03d9403f17ac43ad8e59b51c8782"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/reaffirm.detail.txt",
+      "bytes": 3122,
+      "sha256": "011ceabfbdecb369180406daf60c7136985fa4bc5eaf68454b7051bda5090ed9"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/reaffirm.list.txt",
+      "bytes": 1418,
+      "sha256": "97c07789274f52cb90e052cf84f119a987877abf1266f1075346f5592caa2fe4"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/reaffirm.owner_adjacent.txt",
+      "bytes": 3763,
+      "sha256": "b2dcb7b2b621ffd64b7bd498cfeace6c53f5199c7e20ba6d0bbab875dfa8c508"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/reaffirm.public_adjacent.txt",
+      "bytes": 787,
+      "sha256": "59c50882a00c8b8b1d8fa1b0a190212efe3c39887d69cc1ca9d61be08af6023c"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/reaffirm.versions.txt",
+      "bytes": 274,
+      "sha256": "c150f3dee47135c85ab8e07bd8c19f557d82555a3e43399bd772d65872d07617"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/selection.outside_page.txt",
+      "bytes": 1055,
+      "sha256": "948e0e2c6d34b2c366fdafbc04797a6a14d23c3750379b15d1ba8ec99d674fa9"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/snapshot.next.txt",
+      "bytes": 834,
+      "sha256": "4d81d63381ffe2050195b038c1012151a824f84fcc82ce8642104ba3dd750a0f"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/snapshot.original.txt",
+      "bytes": 836,
+      "sha256": "48e761886dd4a1098f47e4f33c9c99d3ab64de6e9975e2ae36bc77ec3f3afc45"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/stale_selected.detail.txt",
+      "bytes": 1354,
+      "sha256": "04223b737dfde91b8d8663e1d176fed40b60020001f77311564f1506986088b3"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/stale_selected.list.txt",
+      "bytes": 834,
+      "sha256": "4d81d63381ffe2050195b038c1012151a824f84fcc82ce8642104ba3dd750a0f"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/versions.array_marker.txt",
+      "bytes": 180,
+      "sha256": "64385c564b36445b5d80c67f6f139200d8cb49f9fdfef364dcd7f2a54ddfd5c6"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/versions.diff_null.txt",
+      "bytes": 180,
+      "sha256": "64385c564b36445b5d80c67f6f139200d8cb49f9fdfef364dcd7f2a54ddfd5c6"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/versions.event_null.txt",
+      "bytes": 180,
+      "sha256": "64385c564b36445b5d80c67f6f139200d8cb49f9fdfef364dcd7f2a54ddfd5c6"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/versions.mixed_marker.txt",
+      "bytes": 180,
+      "sha256": "64385c564b36445b5d80c67f6f139200d8cb49f9fdfef364dcd7f2a54ddfd5c6"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/versions.proposal_only.txt",
+      "bytes": 180,
+      "sha256": "64385c564b36445b5d80c67f6f139200d8cb49f9fdfef364dcd7f2a54ddfd5c6"
+    },
+    {
+      "path": "tests/fixtures/readme-r8-raw/versions.scalar_marker.txt",
+      "bytes": 180,
+      "sha256": "64385c564b36445b5d80c67f6f139200d8cb49f9fdfef364dcd7f2a54ddfd5c6"
+    }
+  ]
+}

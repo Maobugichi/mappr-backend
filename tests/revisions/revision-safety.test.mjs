@@ -73,7 +73,7 @@ class Database {
   }
   async query(text, values = [], tx) {
     const sql = text.replace(/\s+/g, ' ').trim(); this.queries.push(sql);
-    if (sql === 'BEGIN') { assert.ok(tx); tx.open = true; this.daily.begin(tx); return { rows: [] }; }
+    if (sql.startsWith('BEGIN')) { assert.ok(tx); tx.open = true; this.daily.begin(tx); return { rows: [] }; }
     if (sql.startsWith('SET ')) return { rows: [] };
     if (sql === 'ROLLBACK') {
       this.rollbacks.push({ attemptedWrites: tx.attemptedWrites }); tx.open = false; this.daily.rollback(tx); this.unlock(tx); return { rows: [] };
@@ -98,12 +98,14 @@ class Database {
         base_matches: isDeepStrictEqual(row.data, JSON.parse(values[1])) })] : [] };
     }
     if (sql.startsWith('SELECT m.id, m.anon_id')) return { rows: this.rows(values[0], tx) };
-    if (sql.startsWith('SELECT version, summary, created_at FROM map_versions')) {
+    if (sql.startsWith('/* history:versions */')) {
       return { rows: copy([...(this.history.get(values[0]) ?? [])].sort((a, b) => b.version - a.version)) };
     }
-    if (sql.startsWith('SELECT version, data FROM map_versions')) {
+    if (sql.startsWith('/* history:diff */')) {
       return { rows: copy((this.history.get(values[0]) ?? []).filter(row => [values[1], values[2]].includes(row.version))) };
     }
+    if (sql.startsWith('/* history:diff-owner */'))return {rows:this.maps.get(values[0])?.anon_id===values[1]?[{id:values[0]}]:[],rowCount:this.maps.get(values[0])?.anon_id===values[1]?1:0};
+    if (sql.startsWith('/* readme-history:events */'))return {rows:[],rowCount:0};
     if (sql.startsWith('INSERT INTO maps ')) {
       assert.ok(tx?.open); tx.attemptedWrites++; this.fail('map');
       const id = randomUUID(); const row = { id, anon_id: values[0], input_description: values[1], data: JSON.parse(values[2]), current_revision: 1, created_at: timestamp, updated_at: timestamp };
